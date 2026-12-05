@@ -55,9 +55,11 @@ def test_referenciaPorSalto():
 
 
 def test_velocidadSincronica50Hz():
-    """n = 68,2 rpm es casi sincrónica a 50 Hz con 44 pares de polos; a 60 Hz no."""
+    """n = 68,2 rpm es sincrónica a 50 Hz con 44 pares de polos (68,18 rpm, dentro de 0,1 %); a 60 Hz no."""
     a50 = TurbinaKaplan(alturaNeta=17.5, potenciaKW=potenciaAschachKW, velocidadGiro=68.2, frecuenciaRed=50).calcular()
     assert a50["velocidadSincronica"]["paresPolos"] == 44
+    assert a50["velocidadSincronica"]["esSincronica"]
+    assert a50["advertencias"] == []
     a60 = TurbinaKaplan(alturaNeta=17.5, potenciaKW=potenciaAschachKW, velocidadGiro=68.2, frecuenciaRed=60).calcular()
     assert any("60 Hz" in advertencia for advertencia in a60["advertencias"])
 

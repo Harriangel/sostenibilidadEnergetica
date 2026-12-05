@@ -37,6 +37,8 @@ class VelocidadEspecifica:
 class VelocidadSincronica:
     """Velocidad de giro sincrónica de un generador: n = 60·f / p (p: pares de polos)."""
 
+    toleranciaRelativa = 1e-3  # 0,1 %: del orden del redondeo de las rpm (68,2 frente a 68,18)
+
     @staticmethod
     def calcular(frecuencia: float, paresPolos: int) -> float:
         if frecuencia <= 0:
@@ -60,7 +62,7 @@ class VelocidadSincronica:
             "polos": 2 * mejor,
             "velocidadSincronica": velocidad,
             "diferenciaRelativa": (velocidad - velocidadGiro) / velocidadGiro,
-            "esSincronica": abs(velocidad - velocidadGiro) / velocidadGiro < 1e-6,
+            "esSincronica": abs(velocidad - velocidadGiro) / velocidadGiro <= cls.toleranciaRelativa,
         }
 
 

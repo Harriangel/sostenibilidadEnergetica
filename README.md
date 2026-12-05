@@ -302,7 +302,7 @@ Si se indica un valor en `pasoQe`, se usa ese paso sin importar el caudal.
 | `nombreArchivo` | Archivo en `data/hidraulica/`; con `None` se usa el de la fuente | None |
 | `minDiasPorPeriodo` | Días con dato mínimos para incluir un periodo | 300 |
 | `saltoNeto` | Salto neto H (m) | 10 |
-| `tipoTurbina` | Pelton, Ossberger, Kaplan, Semikaplan, Francis o Hélice | Kaplan |
+| `tipoTurbina` | Pelton, Ossberger (Michell-Banki), Kaplan, Semikaplan, Francis o Hélice | Kaplan |
 | `unidadEnergia` | `W`, `kW`, `MW` o `GW` (energía en Wh, kWh, MWh o GWh) | kW |
 | `densidadAgua` | Densidad del agua ρ (kg/m³) | 1000 |
 | `gravedad` | Aceleración de la gravedad g (m/s²) | 9.8 |
@@ -316,7 +316,7 @@ Factor K por tipo de turbina:
 | Turbina | K |
 |---|---|
 | Pelton | 0.10 |
-| Ossberger | 0.15 |
+| Ossberger (Michell-Banki) | 0.15 |
 | Kaplan | 0.22 |
 | Semikaplan | 0.35 |
 | Francis | 0.35 |

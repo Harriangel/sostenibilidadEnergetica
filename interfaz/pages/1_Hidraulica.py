@@ -27,7 +27,7 @@ class InterfazStreamlit:
 
     prefijoEstado = "hidraulica_"
 
-    nombresTurbinas = ["Pelton", "Ossberger", "Kaplan", "Semikaplan", "Francis", "Hélice"]
+    nombresTurbinas = ["Pelton", "Ossberger (Michell-Banki)", "Kaplan", "Semikaplan", "Francis", "Hélice"]
     unidadesEnergia = ["W", "kW", "MW", "GW"]
     nombresFiguras = {
         "caudalesPorPeriodo": "Caudales por periodo",

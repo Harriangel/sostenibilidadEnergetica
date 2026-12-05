@@ -96,7 +96,7 @@ Eanual  = Σ Ediaria de las 365 filas          [Wh/año]
 | Turbina | K |
 |---|---|
 | Pelton | 0,10 |
-| Ossberger | 0,15 |
+| Ossberger (Michell-Banki) | 0,15 |
 | Kaplan | 0,22 |
 | Semikaplan | 0,35 |
 | Francis | 0,35 |

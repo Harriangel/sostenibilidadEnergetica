@@ -110,3 +110,39 @@ def test_paginaFotovoltaicaEntradaManual():
     assert not app.exception
     resultados = app.session_state["fotovoltaica_resultados"]["resultados"]
     assert resultados["energiaAnual_kWh"] == pytest.approx(7280.46373, rel=1e-9)
+
+
+def porEtiqueta(widgets, etiqueta):
+    """Widget por su etiqueta (las claves de algunos widgets llevan la sugerencia vigente)."""
+    return next(widget for widget in widgets if widget.label == etiqueta)
+
+
+def test_paginaHidraulicaTurbinaManual():
+    """Pestaña 4 en modo manual (caso Pelton_V2 con n = 500 rpm): ns ≈ 43,5 y Pelton de 2 inyectores."""
+    app = AppTest.from_file(str(carpetaInterfaz / "pages" / "1_Hidraulica.py"), default_timeout=tiempoMaximo).run()
+    assert not app.exception
+    app.number_input(key="hidraulica_velocidadGiro").set_value(500.0).run()
+    assert not app.exception
+    metricas = {m.label: m.value for m in app.metric}
+    assert metricas["Velocidad específica ns"] == "43.5"
+    assert porEtiqueta(app.selectbox, "Turbina a diseñar").value == "Pelton"
+    assert porEtiqueta(app.number_input, "Número de chorros").value == 2
+    assert "Diámetro del rodete Dm (m)" in metricas
+
+
+@pytest.mark.parametrize("familia", ["Kaplan", "Francis", "Ossberger (Michell-Banki)"])
+def test_paginaHidraulicaTurbinaOtrosTipos(familia):
+    app = AppTest.from_file(str(carpetaInterfaz / "pages" / "1_Hidraulica.py"), default_timeout=tiempoMaximo).run()
+    porEtiqueta(app.selectbox, "Turbina a diseñar").set_value(familia).run()
+    assert not app.exception
+
+
+def test_paginaHidraulicaTurbinaDesdeElModulo1():
+    """Módulo 1 (IDEAM) → altura neta de la tubería → selección de turbina, sin excepciones."""
+    app = AppTest.from_file(str(carpetaInterfaz / "pages" / "1_Hidraulica.py"), default_timeout=tiempoMaximo).run()
+    app.sidebar.button[0].click().run()
+    assert not app.exception
+    assert porEtiqueta(app.radio, "Caudal y altura").value == "Del módulo 1 y la tubería"
+    etiquetas = [m.label for m in app.metric]
+    assert "Altura neta Hn (m)" in etiquetas
+    assert "Velocidad específica ns" in etiquetas

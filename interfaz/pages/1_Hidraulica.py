@@ -8,7 +8,13 @@ from energias.hidraulica.analisisCaudalDiseno import AnalisisCaudalDiseno
 from energias.hidraulica.calculadoraPotencia import CalculadoraPotencia
 from energias.hidraulica.disenoCanal import DisenoCanal
 from energias.hidraulica.disenoTuberiaForzada import DisenoTuberiaForzada
+from energias.hidraulica.curvasAguera import CurvasDisenoAguera
 from energias.hidraulica.graficador import Graficador
+from energias.hidraulica.graficadorTurbinas import GraficadorTurbinas
+from energias.hidraulica.seleccionTurbina import SeleccionTurbina, VelocidadEspecifica, VelocidadSincronica
+from energias.hidraulica.turbinaFrancis import TurbinaFrancis
+from energias.hidraulica.turbinaKaplan import TurbinaKaplan
+from energias.hidraulica.turbinaPelton import TurbinaPelton
 
 # interfaz/pages/1_Hidraulica.py -> raíz del repositorio
 carpetaRaiz = Path(__file__).resolve().parents[2]
@@ -39,6 +45,9 @@ class InterfazStreamlit:
     def __init__(self):
         self.carpetaRaiz = carpetaRaiz
         self.carpetaData = self.carpetaRaiz / "data" / "hidraulica"
+        self.carpetaFigurasTurbinas = self.carpetaRaiz / "docs" / "especificaciones" / "hidraulica" / "turbinas" / "figuras"
+        # Altura neta calculada en la pestaña 3 (se usa en la pestaña 4 durante la misma ejecución)
+        self.alturaNetaTuberia = None
 
     @classmethod
     def clave(cls, nombre: str) -> str:
@@ -463,6 +472,7 @@ class InterfazStreamlit:
                 velocidadInicial=velocidadInicial,
                 moneda=moneda,
                 tasaCambio=tasaCambio,
+                gravedad=calculadora.gravedad,
             )
             iteracion = tuberia.iterarDiametro(caudalDiseno)
         except ValueError as error:
@@ -491,6 +501,27 @@ class InterfazStreamlit:
             )
         if resultado["regimen"] != "turbulento":
             st.caption("Con Re < 4000 el flujo no es turbulento y las ecuaciones de fricción de Colebrook y Swamee-Jain pierden validez.")
+
+        st.markdown("**Pérdidas por fricción y altura neta** (con el diámetro económico)")
+        columnaLongitud, columnaSalto, _ = st.columns([1, 1, 2])
+        longitud = columnaLongitud.number_input("Longitud de la tubería L (m)", min_value=1.0, value=100.0, step=10.0, key=self.clave("longitudTuberia"))
+        saltoBruto = columnaSalto.number_input(
+            "Salto bruto Hb (m)", min_value=0.1, value=float(calculadora.saltoNeto), step=1.0, key=self.clave("saltoBruto")
+        )
+        try:
+            perdidas = tuberia.calcularAlturaNeta(caudalDiseno, resultado["diametro"], longitud, saltoBruto)
+        except ValueError as error:
+            st.warning(f"No se pudo calcular la altura neta: {error}")
+        else:
+            self.alturaNetaTuberia = perdidas["alturaNeta"]
+            columnas = st.columns(3)
+            columnas[0].metric("Pérdida por fricción hf (m)", f"{perdidas['perdidaFriccion']:.3f}")
+            columnas[1].metric("Altura neta Hn (m)", f"{perdidas['alturaNeta']:.3f}")
+            columnas[2].metric("Pérdida relativa hf/Hb", f"{perdidas['perdidaRelativa']:.2%}")
+            st.caption(
+                "El módulo 1 usa el salto como altura neta; aquí Hb es el salto bruto. "
+                "La pestaña 4 usa esta altura neta para seleccionar y diseñar la turbina."
+            )
 
         st.markdown("**Factor de fricción con cada método** (al diámetro final)")
         dfMetodos = tuberia.compararMetodosFriccion(resultado["reynolds"], resultado["rugosidadRelativa"])
@@ -529,6 +560,7 @@ class InterfazStreamlit:
             st.latex(r"c = k\,\left(12{,}16 + 513{,}5\, D^{1{,}5}\right) \qquad e = \frac{D + 508}{400}\ \ (D \text{ y } e \text{ en mm})")
             st.latex(r"D_{eco} = 1{,}106\left(\frac{f\, h\, p}{\eta\, a\, c}\right)^{0{,}143} Q^{0{,}43}")
             st.latex(r"\text{Error relativo} = \frac{|D_{n+1} - D_{n}|}{D_{n+1}} \le \text{tolerancia}")
+            st.latex(r"h_f = f\,\frac{L}{D}\,\frac{v^{2}}{2g} \qquad H_n = H_b - h_f")
             st.caption(
                 "Q: caudal de diseño (m³/s); D: diámetro (m); ρ: densidad del agua; μ: viscosidad dinámica; "
                 "ε: rugosidad absoluta; f: factor de fricción de Darcy; h: horas de funcionamiento al año; "
@@ -540,6 +572,250 @@ class InterfazStreamlit:
             st.dataframe(DisenoTuberiaForzada.tablaRugosidadDataFrame())
             st.caption("Del concreto, que se da como rango, se usa el valor medio; con «Otro» puedes ingresar un valor propio.")
 
+
+    # ------------------------------------------------------------------
+    # Pestaña 4: selección y diseño de la turbina
+    # ------------------------------------------------------------------
+    @staticmethod
+    @st.cache_data(show_spinner=False)
+    def crearBytesSeleccion(velocidadEspecifica: float, alturaNeta: float) -> dict:
+        graficador = GraficadorTurbinas()
+        fig = graficador.crearFiguraSeleccion(velocidadEspecifica, alturaNeta)
+        return {formato: graficador.figuraABytes(fig, formato) for formato in ("png", "svg")}
+
+    @staticmethod
+    @st.cache_data(show_spinner=False)
+    def crearBytesAguera(velocidadEspecifica: float, familia: str) -> dict:
+        graficador = GraficadorTurbinas()
+        fig = graficador.crearFiguraCurvasAguera(velocidadEspecifica, familia)
+        return {formato: graficador.figuraABytes(fig, formato) for formato in ("png", "svg")}
+
+    @staticmethod
+    @st.cache_data(show_spinner=False)
+    def crearBytesTriangulos(tipo: str, valores: dict) -> dict:
+        graficador = GraficadorTurbinas()
+        fig = graficador.crearFiguraTriangulosPelton(valores) if tipo == "Pelton" else graficador.crearFiguraTriangulosFrancis(valores)
+        return {formato: graficador.figuraABytes(fig, formato) for formato in ("png", "svg")}
+
+    @staticmethod
+    def soloNumeros(resultados: dict) -> dict:
+        return {clave: valor for clave, valor in resultados.items() if isinstance(valor, (int, float))}
+
+    def mostrarAdvertencias(self, advertencias: list) -> None:
+        for advertencia in advertencias:
+            st.warning(advertencia)
+
+    def tablaResultados(self, filas: list, nombreArchivo: str) -> None:
+        df = pl.DataFrame({"Variable": [f[0] for f in filas], "Valor": [float(f[1]) for f in filas], "Unidad": [f[2] for f in filas]})
+        st.dataframe(df, hide_index=True)
+        st.download_button("Descargar CSV", df.write_csv().encode("utf-8"), nombreArchivo, "text/csv", key=self.clave(f"csv_{nombreArchivo}"))
+
+    def entradasCaudalYAltura(self):
+        """(caudal total, altura neta, eficiencia, gravedad, densidad, descripción) o None si faltan datos."""
+        estado = st.session_state.get(self.clave("resultadosAnalisis"))
+        opciones = ["Del módulo 1 y la tubería", "Manual"]
+        # La clave cambia al calcular el módulo 1 para que la opción sugerida se actualice
+        origen = st.radio("Caudal y altura", opciones, index=0 if estado is not None else 1, horizontal=True,
+                          key=self.clave("origenTurbina" + ("ConModulo" if estado is not None else "SinModulo")))
+        if origen == opciones[0]:
+            if estado is None:
+                st.info("Calcula primero el módulo 1, o elige «Manual».")
+                return None
+            calculadora = estado["analisis"].calculadora
+            caudal = estado["resultados"]["maximo"]["CaudalEquipamiento"]
+            if self.alturaNetaTuberia is not None:
+                altura, fuente = self.alturaNetaTuberia, "altura neta de la pestaña 3"
+            else:
+                altura, fuente = calculadora.saltoNeto, "salto del módulo 1 (abre la pestaña 3 para usar la altura neta con pérdidas)"
+            return caudal, altura, calculadora.eficienciaTotal, calculadora.gravedad, calculadora.densidadAgua, f"Qe del módulo 1; {fuente}"
+        columnas = st.columns(3)
+        caudal = columnas[0].number_input("Caudal total Q (m³/s)", min_value=0.001, value=4.7517, step=0.1, format="%.4f", key=self.clave("caudalManual"))
+        altura = columnas[1].number_input("Altura neta H (m)", min_value=0.1, value=390.0087, step=1.0, format="%.4f", key=self.clave("alturaManual"))
+        gravedad = columnas[2].number_input("Gravedad g (m/s²)", min_value=1.0, value=9.81, step=0.01, key=self.clave("gravedadTurbina"))
+        return caudal, altura, 0.92, gravedad, 1000.0, "valores manuales"
+
+    def mostrarTurbina(self) -> None:
+        st.subheader("Selección y diseño de la turbina")
+        entradas = self.entradasCaudalYAltura()
+        if entradas is None:
+            return
+        caudalTotal, alturaNeta, eficienciaPorDefecto, gravedad, densidad, descripcion = entradas
+
+        columnas = st.columns(4)
+        numeroUnidades = columnas[0].number_input("Número de unidades", min_value=1, value=1, step=1, key=self.clave("numeroUnidades"))
+        velocidadGiro = columnas[1].number_input("Velocidad de giro n (rpm)", min_value=1.0, value=600.0, step=10.0, key=self.clave("velocidadGiro"))
+        frecuencia = columnas[2].selectbox("Frecuencia de la red (Hz)", [60, 50], key=self.clave("frecuencia"))
+        eficiencia = columnas[3].number_input(
+            "Eficiencia global η", min_value=0.01, max_value=1.0, value=float(round(eficienciaPorDefecto, 4)), step=0.01, format="%.3f",
+            key=self.clave("eficienciaTurbina"),
+        )
+        caudal = caudalTotal / numeroUnidades
+        potenciaKW = eficiencia * densidad * gravedad * caudal * alturaNeta / 1000
+        ns = VelocidadEspecifica.calcular(velocidadGiro, potenciaKW, alturaNeta)
+        sincronica = VelocidadSincronica.cercana(velocidadGiro, frecuencia)
+
+        st.caption(f"Origen: {descripcion}. La potencia y ns son por unidad.")
+        columnas = st.columns(5)
+        columnas[0].metric("Caudal por unidad (m³/s)", f"{caudal:.4f}")
+        columnas[1].metric("Altura neta (m)", f"{alturaNeta:.2f}")
+        columnas[2].metric("Potencia por unidad (kW)", f"{potenciaKW:,.1f}")
+        columnas[3].metric("Velocidad específica ns", f"{ns:.1f}")
+        columnas[4].metric("Ωs adimensional", f"{VelocidadEspecifica.adimensional(velocidadGiro, potenciaKW, alturaNeta, densidad, gravedad):.3f}")
+        if sincronica["esSincronica"]:
+            st.caption(f"n = {velocidadGiro:g} rpm es sincrónica a {frecuencia} Hz con {sincronica['paresPolos']} pares de polos.")
+        else:
+            st.warning(
+                f"n = {velocidadGiro:g} rpm no es sincrónica a {frecuencia} Hz; la más cercana es "
+                f"{sincronica['velocidadSincronica']:.2f} rpm ({sincronica['paresPolos']} pares de polos)."
+            )
+
+        candidatas = SeleccionTurbina.candidatas(ns, alturaNeta)
+        st.markdown("**Turbinas candidatas** (selección por ns; advertencia si el salto queda fuera del rango del tipo)")
+        if candidatas.height:
+            st.dataframe(candidatas.select("Tipo", "nsMinimo", "nsMaximo", "SaltoMinimo_m", "SaltoMaximo_m", "Advertencia"), hide_index=True)
+        else:
+            st.warning(f"Ningún tipo de la tabla cubre ns = {ns:.1f}. Cambia la velocidad de giro o el número de unidades.")
+        self.mostrarFiguraConBytes(self.crearBytesSeleccion(round(ns, 6), round(alturaNeta, 6)), "seleccionTurbina")
+
+        familias = ["Pelton", "Francis", "Kaplan", "Ossberger (Michell-Banki)"]
+        sugerida = next((f for f in candidatas["Familia"].to_list() if f != "Ossberger"), "Ossberger")
+        indice = familias.index(sugerida) if sugerida in familias else 3
+        # La sugerencia va en la clave: si cambia (otro ns), el widget vuelve a la turbina sugerida
+        familia = st.selectbox("Turbina a diseñar", familias, index=indice, key=self.clave(f"familiaTurbina_{sugerida}"))
+        chorrosSugeridos = next((c for c in candidatas.filter(candidatas["Familia"] == "Pelton")["NumeroChorros"].to_list() if c), 1)
+        parametros = {"alturaNeta": alturaNeta, "caudal": caudal, "velocidadGiro": velocidadGiro, "eficiencia": eficiencia,
+                      "gravedad": gravedad, "densidad": densidad, "frecuencia": frecuencia, "potenciaKW": potenciaKW, "ns": ns}
+        try:
+            if familia == "Pelton":
+                self.mostrarDisenoPelton(parametros, int(chorrosSugeridos))
+            elif familia == "Kaplan":
+                self.mostrarDisenoKaplan(parametros)
+            elif familia == "Francis":
+                self.mostrarDisenoFrancis(parametros)
+            else:
+                st.info("La especificación no incluye un modelo de diseño para la Ossberger (Michell-Banki): solo su rango de selección.")
+        except ValueError as error:
+            st.error(f"No se pudo diseñar la turbina: {error}")
+
+        with st.expander("Fórmulas de selección"):
+            st.latex(r"n_s = \frac{n\,\sqrt{P_e\,[\text{CV}]}}{H^{5/4}} \qquad \Omega_s = \frac{\omega\,\sqrt{P/\rho}}{(g\,H)^{5/4}} \qquad n_{sinc} = \frac{60\,f}{p}")
+            st.caption("n en rpm, Pe en CV (1 CV = 735,49875 W), H en m; ω en rad/s, P en W; f en Hz y p pares de polos.")
+        with st.expander("Tubo de descarga (metodología documentada, sin cálculo)"):
+            st.latex(r"\frac{P_a - P_2}{\rho g} = \frac{v_2^2 - v_s^2}{2g} + (h_2 - h_s) - h_{L,des}")
+            st.latex(r"(h_2 - h_s)_{max} = \frac{P_a - P_v}{\rho g} - \frac{v_2^2 - v_s^2}{2g} + h_{L,des}")
+            st.caption(
+                "Pendiente de implementar: faltan la presión atmosférica del sitio (o la altitud), la presión de vapor (o la "
+                "temperatura), el modelo de la pérdida en el tubo, el área de salida y el margen de seguridad (por ejemplo σ de Thoma)."
+            )
+
+    def mostrarDisenoPelton(self, p: dict, chorrosSugeridos: int) -> None:
+        columnas = st.columns(3)
+        coeficiente = columnas[0].number_input("Coeficiente del inyector kv", min_value=0.5, max_value=1.0, value=0.97, step=0.01, key=self.clave("kvPelton"))
+        relacion = columnas[1].number_input("Relación u/v1", min_value=0.30, max_value=0.50, value=0.46, step=0.01, key=self.clave("relacionPelton"))
+        chorros = columnas[2].number_input(
+            "Número de chorros", min_value=1, max_value=6, value=chorrosSugeridos, step=1, key=self.clave(f"chorrosPelton_{chorrosSugeridos}")
+        )
+        resultado = TurbinaPelton(
+            alturaNeta=p["alturaNeta"], velocidadGiro=p["velocidadGiro"], coeficienteInyector=coeficiente, relacionVelocidades=relacion,
+            caudal=p["caudal"], numeroChorros=int(chorros), eficienciaGlobal=p["eficiencia"], densidadAgua=p["densidad"],
+            gravedad=p["gravedad"], frecuenciaRed=p["frecuencia"],
+        ).calcular()
+        columnas = st.columns(5)
+        columnas[0].metric("Diámetro del rodete Dm (m)", f"{resultado['diametroRodete']:.3f}")
+        columnas[1].metric("Diámetro del chorro d (m)", f"{resultado['diametroChorro']:.3f}")
+        columnas[2].metric("Dm/d", f"{resultado['relacionDiametros']:.2f}")
+        columnas[3].metric("Rendimiento hidráulico ηh", f"{resultado['rendimientoHidraulico']:.4f}")
+        columnas[4].metric("Cucharas", f"{resultado['numeroCucharas']} (empírica {resultado['numeroCucharasEmpirico']})")
+        self.mostrarAdvertencias(resultado["advertencias"])
+        self.mostrarFiguraConBytes(self.crearBytesTriangulos("Pelton", self.soloNumeros(resultado)), "triangulosPelton")
+        self.tablaResultados([
+            ("Velocidad teórica √(2gH)", resultado["velocidadTeorica"], "m/s"),
+            ("Velocidad del chorro v1", resultado["velocidadChorro"], "m/s"),
+            ("Pérdida en el inyector", resultado["perdidaInyector"], "m"),
+            ("Velocidad de arrastre u", resultado["velocidadArrastre"], "m/s"),
+            ("Ángulo de salida relativo β2", resultado["anguloSalidaRelativo"], "°"),
+            ("Velocidad de salida v2", resultado["velocidadSalida"], "m/s"),
+            ("Pérdida a la salida", resultado["perdidaSalida"], "m"),
+            ("Altura de Euler Ht", resultado["alturaEuler"], "m"),
+            ("Ancho de la cuchara B = 2,5·d", resultado["anchoCuchara"], "m"),
+            ("Longitud de la cuchara L = 2,1·d", resultado["longitudCuchara"], "m"),
+            ("Profundidad de la cuchara T = 0,85·d", resultado["profundidadCuchara"], "m"),
+            ("ns por chorro", resultado["velocidadEspecificaPorChorro"], "—"),
+        ], "turbinaPelton.csv")
+        figura = self.carpetaFigurasTurbinas / "peltonProporcionesCuchara.jpeg"
+        if figura.exists():
+            with st.expander("Proporciones de la cuchara"):
+                st.image(str(figura), width=320)
+        with st.expander("Fórmulas de la Pelton"):
+            st.latex(r"v_1 = k_v\sqrt{2gH} \qquad u = (u/v_1)\,v_1 \qquad D_m = \frac{2u}{\omega} \qquad d = \sqrt{\frac{4\,Q/z_{ch}}{\pi v_1}}")
+            st.latex(r"\cos\beta_2 = \frac{u}{w_2},\ w_2 = w_1 = v_1 - u \qquad H_t = \frac{u\,(v_1 - u)(1 + \cos\beta_2)}{g} = \frac{u\,v_1}{g} \qquad \eta_h = \frac{H_t}{H}")
+            st.caption("Con α2 = 90° y sin fricción en la cuchara; u/v1 ≤ 0,5. Número de cucharas: z = π·Dm/(2d) (hoja del curso) y Dm/(2d) + 15 (empírica).")
+
+    def mostrarDisenoKaplan(self, p: dict) -> None:
+        columnas = st.columns(2)
+        relacion = columnas[0].slider("Relación Di/De", min_value=0.3, max_value=0.6, value=0.4, step=0.01, key=self.clave("relacionKaplan"))
+        fuente = columnas[1].radio("Coeficientes z, Ca² y η", ["Gráfico de Agüera Soriano", "Manual"], horizontal=True, key=self.clave("fuenteKaplan"))
+        rendimiento = coeficiente2 = alabes = None
+        if fuente == "Manual":
+            columnas = st.columns(3)
+            rendimiento = columnas[0].number_input("Rendimiento η", min_value=0.5, max_value=1.0, value=0.94, step=0.01, key=self.clave("etaKaplan"))
+            coeficiente2 = columnas[1].number_input("Ca²", min_value=0.05, max_value=0.6, value=0.26, step=0.01, key=self.clave("ca2Kaplan"))
+            alabes = columnas[2].number_input("Número de álabes z", min_value=2, max_value=12, value=6, step=1, key=self.clave("alabesKaplan"))
+        resultado = TurbinaKaplan(
+            alturaNeta=p["alturaNeta"], potenciaKW=p["potenciaKW"], velocidadGiro=p["velocidadGiro"], relacionDiametros=relacion,
+            rendimiento=rendimiento, coeficienteDescarga2=coeficiente2, numeroAlabes=int(alabes) if alabes else None,
+            densidadAgua=p["densidad"], gravedad=p["gravedad"], frecuenciaRed=p["frecuencia"],
+        ).calcular()
+        columnas = st.columns(5)
+        columnas[0].metric("Diámetro exterior De (m)", f"{resultado['diametroExterior']:.3f}")
+        columnas[1].metric("Diámetro interior Di (m)", f"{resultado['diametroInterior']:.3f}")
+        columnas[2].metric("Velocidad axial va (m/s)", f"{resultado['velocidadAxial']:.3f}")
+        columnas[3].metric("Álabes z", f"{resultado['numeroAlabes']}")
+        columnas[4].metric("Caudal con η (m³/s)", f"{resultado['caudal']:.3f}")
+        st.caption(
+            f"Ca² = {resultado['coeficienteDescarga2']:.4f} y η = {resultado['rendimiento']:.4f} "
+            f"({resultado['fuenteCoeficientes']['rendimiento']}). Referencia por salto (solo para comparar): "
+            f"z ≈ {resultado['referenciaPorSalto']['numeroAlabes']:.1f} y Di/De ≈ {resultado['referenciaPorSalto']['relacionDiametros']:.2f}."
+        )
+        if abs(resultado["caudal"] - p["caudal"]) / p["caudal"] > 0.01:
+            st.info(
+                f"El caudal que da la Kaplan con su rendimiento ({resultado['caudal']:.3f} m³/s) difiere del caudal por unidad "
+                f"({p['caudal']:.3f} m³/s) porque η del gráfico no es la eficiencia global indicada."
+            )
+        self.mostrarAdvertencias(resultado["advertencias"])
+        self.mostrarFiguraConBytes(self.crearBytesAguera(round(resultado["velocidadEspecifica"], 6), "Kaplan"), "curvasAgueraKaplan")
+        with st.expander("Fórmulas de la Kaplan"):
+            st.latex(r"v_a = C_a\sqrt{2gH} \qquad Q = \frac{P_e}{\eta\,\rho\,g\,H} \qquad D_e = \sqrt{\frac{4Q}{\pi\,v_a\,(1 - (D_i/D_e)^2)}} \qquad D_i = (D_i/D_e)\,D_e")
+            st.latex(r"z = 9{,}4 - 0{,}006\,n_s \qquad C_a^2 = 0{,}056 + 0{,}00036\,n_s \qquad (400 \le n_s \le 900)")
+
+    def mostrarDisenoFrancis(self, p: dict) -> None:
+        st.info(
+            "El libro del curso no trae el diseño directo de la Francis (H y Q → geometría). Se muestran las relaciones del gráfico "
+            "de Agüera Soriano para el ns calculado, como referencia: el significado de U1*, Dt y Dd está por confirmar."
+        )
+        st.dataframe(CurvasDisenoAguera.relacionesFrancis(p["ns"]).select("Descripcion", "Valor", "Unidad", "DentroRango"), hide_index=True)
+        self.mostrarFiguraConBytes(self.crearBytesAguera(round(p["ns"], 6), "Francis"), "curvasAgueraFrancis")
+        with st.expander("Analizar una Francis existente (problema inverso de la hoja del curso)", expanded=False):
+            columnas = st.columns(4)
+            d1 = columnas[0].number_input("D1 (m)", min_value=0.01, value=0.38, step=0.01, key=self.clave("d1Francis"))
+            d2 = columnas[1].number_input("D2 (m)", min_value=0.01, value=0.26, step=0.01, key=self.clave("d2Francis"))
+            b1 = columnas[2].number_input("b1 (m)", min_value=0.001, value=0.06, step=0.01, key=self.clave("b1Francis"))
+            b2 = columnas[3].number_input("b2 (m)", min_value=0.001, value=0.18, step=0.01, key=self.clave("b2Francis"))
+            columnas = st.columns(4)
+            potencia = columnas[0].number_input("Potencia (kW)", min_value=0.1, value=186.0, step=1.0, key=self.clave("potenciaFrancis"))
+            giro = columnas[1].number_input("n (rpm)", min_value=1.0, value=950.0, step=10.0, key=self.clave("giroFrancis"))
+            etaH = columnas[2].number_input("ηh", min_value=0.1, max_value=1.0, value=0.9, step=0.01, key=self.clave("etaHFrancis"))
+            etaM = columnas[3].number_input("ηm", min_value=0.1, max_value=1.0, value=0.98, step=0.01, key=self.clave("etaMFrancis"))
+            resultado = TurbinaFrancis(d1, d2, b1, b2, potencia, giro, etaH, etaM, p["densidad"], p["gravedad"], p["frecuencia"]).calcular()
+            columnas = st.columns(5)
+            columnas[0].metric("Altura H (m)", f"{resultado['alturaNeta']:.3f}")
+            columnas[1].metric("Caudal Q (m³/s)", f"{resultado['caudal']:.4f}")
+            columnas[2].metric("α1 (°)", f"{resultado['anguloEntradaAbsoluto']:.2f}")
+            columnas[3].metric("β2 (°)", f"{resultado['anguloSalidaRelativo']:.2f}")
+            columnas[4].metric("ns", f"{resultado['velocidadEspecifica']:.1f}")
+            self.mostrarAdvertencias(resultado["advertencias"])
+            self.mostrarFiguraConBytes(self.crearBytesTriangulos("Francis", self.soloNumeros(resultado)), "triangulosFrancis")
+
     def ejecutar(self) -> None:
         st.set_page_config(page_title="Hidráulica · caudal de diseño", layout="wide")
         st.title("Análisis de caudal de diseño para una central hidroeléctrica")
@@ -548,8 +824,8 @@ class InterfazStreamlit:
         if calcularPresionado:
             self.calcular(parametros)
 
-        pestanaModulo1, pestanaCanal, pestanaTuberia = st.tabs(
-            ["1. Caudal de equipamiento", "2. Canal de derivación", "3. Tubería forzada"]
+        pestanaModulo1, pestanaCanal, pestanaTuberia, pestanaTurbina = st.tabs(
+            ["1. Caudal de equipamiento", "2. Canal de derivación", "3. Tubería forzada", "4. Turbina"]
         )
         with pestanaModulo1:
             if self.clave("resultadosAnalisis") in st.session_state:
@@ -562,6 +838,8 @@ class InterfazStreamlit:
             self.mostrarCanal()
         with pestanaTuberia:
             self.mostrarTuberia()
+        with pestanaTurbina:
+            self.mostrarTurbina()
 
 
 InterfazStreamlit().ejecutar()

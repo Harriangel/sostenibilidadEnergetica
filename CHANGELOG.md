@@ -11,6 +11,30 @@ Las versiones 1.0.0 a 3.0.0 se desarrollaron fuera de Git (octubre y noviembre d
 
 ## [Sin publicar]
 
+## [4.3.0]: diseño de turbinas hidráulicas
+
+Añade al módulo hidráulico la altura neta de la tubería y la selección y el diseño de la turbina, a partir del libro del curso `Diseño_de_una_turbina.xlsx`. Los resultados de los módulos 1 a 3 no cambian.
+
+### Añadido
+- **Especificación** en `docs/especificaciones/hidraulica/turbinas/`: análisis hoja por hoja, tablas de selección, metodología del tubo de descarga, figuras y digitalización del gráfico de Agüera Soriano (2001).
+- **Tubería forzada:** `DisenoTuberiaForzada.calcularAlturaNeta` (pérdida por fricción hf y altura neta Hn) y el parámetro `gravedad`. Resuelve el pendiente nº 2 del módulo 3.
+- **Selección de turbina** (`seleccionTurbina.py`): velocidad específica ns y adimensional Ωs, velocidad sincrónica, tipos candidatos por ns con advertencia por salto y tabla de la Kaplan por salto como referencia.
+- **Curvas de Agüera Soriano** (`curvasAguera.py`): rendimiento η* de Pelton, Francis y hélice/Kaplan, y relaciones de diseño de la Francis y la Kaplan, con advertencia fuera de su rango.
+- **Turbinas:** `TurbinaPelton` (triángulos, rendimiento, chorro por inyector, cucharas y potencia), `TurbinaFrancis` (problema inverso con ángulos en grados y triángulos completos) y `TurbinaKaplan` (diámetros con el gráfico o con los coeficientes del Excel).
+- **Gráficas** (`graficadorTurbinas.py`): selección por ns, curvas de Agüera con el ns marcado y triángulos de velocidad.
+- **Consola:** `scripts/ejecutarTurbinas.py`.
+- **Interfaz:** altura neta en la pestaña 3 y pestaña nueva «4. Turbina» en la página de la hidráulica.
+- **Pruebas:** `test_seleccionTurbina.py`, `test_turbinaPelton.py`, `test_turbinaFrancis.py`, `test_turbinaKaplan.py`, `test_graficadorTurbinas.py`, altura neta en `test_disenoTuberiaForzada.py` y pruebas de humo de la pestaña 4.
+
+### Cambiado
+- La turbina de flujo cruzado se llama «Ossberger (Michell-Banki)»; `CalculadoraPotencia` acepta también «Ossberger» y «Michell-Banki» (K = 0,15).
+
+### Diferencias con el libro de turbinas
+- Los ángulos de la Francis se dan en grados (la hoja los daba en radianes rotulados como grados).
+- La Kaplan toma z, Ca² y η* del gráfico de Agüera Soriano digitalizado; los valores leídos a mano del Excel pueden darse como entrada.
+- El caballo de vapor es 735,49875 W en todos los cálculos.
+- Pendientes: esquema único de eficiencias, diseño directo de la Francis, tubo de descarga y fuentes de varios coeficientes (`docs/contextoAplicativo.md`, §8).
+
 ## [4.2.0]: energía solar térmica y fotovoltaica
 
 Añade el módulo solar a partir de los scripts y documentos de los cursos de energía solar de la maestría. Hidráulica y mareomotriz sin cambios.

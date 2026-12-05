@@ -20,6 +20,8 @@ class CalculadoraPotencia:
     factoresK = {
         "pelton": 0.10,
         "ossberger": 0.15,
+        "ossberger (michell-banki)": 0.15,  # flujo cruzado; mismo K
+        "michell-banki": 0.15,
         "kaplan": 0.22,
         "semikaplan": 0.35,
         "francis": 0.35,
@@ -63,7 +65,7 @@ class CalculadoraPotencia:
         if self.tipoTurbina not in self.factoresK:
             raise ValueError(
                 f"Tipo de turbina '{tipoTurbina}' no válido. "
-                "Opciones: Pelton, Ossberger, Kaplan, Semikaplan, Francis o Hélice."
+                "Opciones: Pelton, Ossberger (Michell-Banki), Kaplan, Semikaplan, Francis o Hélice."
             )
         self.factorK = self.factoresK[self.tipoTurbina]
 

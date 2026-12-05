@@ -85,3 +85,10 @@ def test_guardarResultadosCreaLaCarpeta(casoIdeam, tmp_path):
     assert {"caudalClasificadoPromedio.csv", "energiaAnualPorCaudalEquipamiento.csv",
             "energiaDiariaCaudalOptimo.csv", "energiaAnualVsCaudalEquipamiento.png",
             "energiaAnualVsCaudalEquipamiento.svg"} <= nombres
+
+
+@pytest.mark.parametrize("nombre", ["Ossberger", "Ossberger (Michell-Banki)", "michell-banki"])
+def test_ossbergerMichellBanki(nombre):
+    from energias.hidraulica.calculadoraPotencia import CalculadoraPotencia
+
+    assert CalculadoraPotencia(saltoNeto=10, tipoTurbina=nombre).factorK == 0.15

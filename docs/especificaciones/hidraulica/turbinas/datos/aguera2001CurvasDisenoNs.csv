@@ -1,0 +1,552 @@
+curva,descripcion,ns,valor,unidad,metodo
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",54.9,10.0053,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",60.0,10.4383,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",70.0,11.2687,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",80.0,12.0747,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",90.0,12.8567,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",100.0,13.615,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",110.0,14.35,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",120.0,15.0621,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",130.0,15.7516,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",140.0,16.4188,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",150.0,17.0641,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",160.0,17.6879,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",170.0,18.2904,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",180.0,18.872,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",190.0,19.4332,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",200.0,19.9742,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",210.0,20.4953,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",220.0,20.997,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",230.0,21.4796,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",240.0,21.9434,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",250.0,22.3888,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",260.0,22.816,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",270.0,23.2256,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",280.0,23.6178,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",290.0,23.993,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",300.0,24.3515,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",310.0,24.6936,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",320.0,25.0198,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",330.0,25.3303,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",340.0,25.6256,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",350.0,25.9059,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",360.0,26.1716,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",370.0,26.4231,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",380.0,26.6607,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",390.0,26.8847,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",400.0,27.0956,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",410.0,27.2936,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",420.0,27.4791,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",430.0,27.6525,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",440.0,27.814,°,polinomio de grado 3
+alfa1Francis,"Ángulo α1* del distribuidor, Francis",445.8,27.9025,°,polinomio de grado 3
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",63.9,0.9013,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",70.0,0.9054,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",80.0,0.9116,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",90.0,0.9171,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",100.0,0.9221,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",110.0,0.9266,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",120.0,0.9305,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",130.0,0.934,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",140.0,0.937,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",150.0,0.9396,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",160.0,0.9419,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",170.0,0.9438,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",180.0,0.9453,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",190.0,0.9466,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",200.0,0.9475,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",210.0,0.9482,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",220.0,0.9487,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",230.0,0.949,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",240.0,0.9491,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",250.0,0.9489,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",260.0,0.9487,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",270.0,0.9482,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",280.0,0.9477,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",290.0,0.947,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",300.0,0.9461,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",310.0,0.9452,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",320.0,0.9442,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",330.0,0.9431,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",340.0,0.9419,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",350.0,0.9406,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",360.0,0.9392,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",370.0,0.9378,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",380.0,0.9362,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",390.0,0.9346,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",400.0,0.9329,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",410.0,0.9311,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",420.0,0.9292,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",430.0,0.9272,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",440.0,0.9251,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",450.0,0.9229,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",460.0,0.9205,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",470.0,0.918,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",480.0,0.9153,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",490.0,0.9124,—,polinomio de grado 4
+rendimientoFrancis,"Rendimiento η* = η(ns), Francis",496.1,0.9106,—,polinomio de grado 4
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",404.6,0.9604,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",410.0,0.9599,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",420.0,0.9591,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",430.0,0.9582,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",440.0,0.9574,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",450.0,0.9566,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",460.0,0.9558,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",470.0,0.955,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",480.0,0.9542,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",490.0,0.9534,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",500.0,0.9525,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",510.0,0.9517,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",520.0,0.9508,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",530.0,0.9499,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",540.0,0.949,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",550.0,0.9481,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",560.0,0.9471,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",570.0,0.946,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",580.0,0.945,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",590.0,0.9438,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",600.0,0.9426,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",610.0,0.9414,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",620.0,0.9401,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",630.0,0.9387,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",640.0,0.9373,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",650.0,0.9358,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",660.0,0.9342,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",670.0,0.9325,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",680.0,0.9307,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",690.0,0.9288,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",700.0,0.9269,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",710.0,0.9248,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",720.0,0.9227,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",730.0,0.9204,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",740.0,0.918,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",750.0,0.9155,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",760.0,0.9128,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",770.0,0.9101,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",780.0,0.9072,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",790.0,0.9042,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",800.0,0.901,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",810.0,0.8977,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",820.0,0.8943,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",830.0,0.8907,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",840.0,0.8869,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",850.0,0.883,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",860.0,0.8789,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",870.0,0.8747,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",880.0,0.8702,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",890.0,0.8657,—,polinomio de grado 3
+rendimientoHelice,"Rendimiento η* = η(ns), hélice/Kaplan",894.2,0.8637,—,polinomio de grado 3
+alabesFrancis,"Número de álabes z, Francis",54.9,17.6562,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",60.0,17.5814,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",70.0,17.4348,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",80.0,17.2882,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",90.0,17.1416,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",100.0,16.995,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",110.0,16.8484,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",120.0,16.7018,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",130.0,16.5552,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",140.0,16.4086,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",150.0,16.262,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",160.0,16.1154,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",170.0,15.9689,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",180.0,15.8223,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",190.0,15.6757,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",200.0,15.5291,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",210.0,15.3825,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",220.0,15.2359,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",230.0,15.0893,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",240.0,14.9427,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",250.0,14.7961,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",260.0,14.6495,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",270.0,14.5029,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",280.0,14.3563,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",290.0,14.2097,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",300.0,14.0631,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",310.0,13.9165,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",320.0,13.7699,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",330.0,13.6233,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",340.0,13.4767,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",350.0,13.3301,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",360.0,13.1835,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",370.0,13.0369,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",380.0,12.8903,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",390.0,12.7437,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",400.0,12.5971,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",410.0,12.4505,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",420.0,12.3039,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",430.0,12.1573,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",440.0,12.0107,álabes,polinomio de grado 1
+alabesFrancis,"Número de álabes z, Francis",445.8,11.9257,álabes,polinomio de grado 1
+DtD1Francis,"Dt/D1, Francis",62.1,0.6579,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",70.0,0.6855,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",80.0,0.7192,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",90.0,0.7516,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",100.0,0.7828,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",110.0,0.8128,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",120.0,0.8417,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",130.0,0.8694,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",140.0,0.8961,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",150.0,0.9217,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",160.0,0.9463,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",170.0,0.9699,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",180.0,0.9926,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",190.0,1.0145,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",200.0,1.0355,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",210.0,1.0557,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",220.0,1.0751,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",230.0,1.0938,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",240.0,1.1118,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",250.0,1.1292,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",260.0,1.146,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",270.0,1.1622,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",280.0,1.1779,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",290.0,1.1931,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",300.0,1.2079,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",310.0,1.2222,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",320.0,1.2362,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",330.0,1.2499,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",340.0,1.2633,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",350.0,1.2764,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",360.0,1.2893,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",370.0,1.3021,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",380.0,1.3147,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",390.0,1.3273,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",400.0,1.3398,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",410.0,1.3523,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",420.0,1.3648,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",430.0,1.3774,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",440.0,1.3901,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",450.0,1.4029,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",460.0,1.416,—,polinomio de grado 3
+DtD1Francis,"Dt/D1, Francis",469.2,1.4282,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",60.3,0.3297,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",70.0,0.3618,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",80.0,0.394,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",90.0,0.4251,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",100.0,0.4554,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",110.0,0.4846,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",120.0,0.513,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",130.0,0.5404,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",140.0,0.5669,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",150.0,0.5924,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",160.0,0.6171,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",170.0,0.641,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",180.0,0.6639,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",190.0,0.686,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",200.0,0.7073,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",210.0,0.7277,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",220.0,0.7473,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",230.0,0.7662,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",240.0,0.7842,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",250.0,0.8014,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",260.0,0.8179,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",270.0,0.8336,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",280.0,0.8486,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",290.0,0.8629,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",300.0,0.8764,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",310.0,0.8893,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",320.0,0.9014,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",330.0,0.9129,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",340.0,0.9237,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",350.0,0.9338,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",360.0,0.9433,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",370.0,0.9522,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",380.0,0.9605,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",390.0,0.9681,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",400.0,0.9752,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",410.0,0.9817,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",420.0,0.9876,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",430.0,0.9929,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",440.0,0.9978,—,polinomio de grado 3
+D2D1Francis,"≈D2/D1, Francis",445.8,1.0003,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",54.9,0.678,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",60.0,0.6829,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",70.0,0.6922,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",80.0,0.7009,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",90.0,0.7091,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",100.0,0.7169,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",110.0,0.7242,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",120.0,0.7311,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",130.0,0.7375,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",140.0,0.7436,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",150.0,0.7492,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",160.0,0.7545,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",170.0,0.7595,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",180.0,0.7641,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",190.0,0.7683,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",200.0,0.7723,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",210.0,0.776,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",220.0,0.7794,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",230.0,0.7826,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",240.0,0.7855,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",250.0,0.7882,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",260.0,0.7907,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",270.0,0.7931,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",280.0,0.7952,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",290.0,0.7972,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",300.0,0.7991,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",310.0,0.8008,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",320.0,0.8025,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",330.0,0.8041,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",340.0,0.8056,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",350.0,0.807,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",360.0,0.8084,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",370.0,0.8098,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",380.0,0.8112,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",390.0,0.8127,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",400.0,0.8141,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",410.0,0.8156,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",420.0,0.8172,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",430.0,0.8189,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",440.0,0.8206,—,polinomio de grado 3
+U1Francis,"U1* (coeficiente de velocidad periférica), Francis",445.8,0.8217,—,polinomio de grado 3
+BD1Francis,"B/D1, Francis",54.9,0.075,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",60.0,0.0811,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",70.0,0.0931,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",80.0,0.1054,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",90.0,0.1179,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",100.0,0.1306,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",110.0,0.1435,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",120.0,0.1567,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",130.0,0.1701,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",140.0,0.1837,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",150.0,0.1976,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",160.0,0.2117,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",170.0,0.226,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",180.0,0.2405,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",190.0,0.2553,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",200.0,0.2703,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",210.0,0.2855,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",220.0,0.3009,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",230.0,0.3166,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",240.0,0.3325,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",250.0,0.3487,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",260.0,0.365,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",270.0,0.3816,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",280.0,0.3984,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",290.0,0.4155,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",300.0,0.4328,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",310.0,0.4503,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",320.0,0.468,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",330.0,0.486,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",340.0,0.5041,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",350.0,0.5226,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",360.0,0.5412,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",370.0,0.5601,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",380.0,0.5792,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",390.0,0.5985,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",400.0,0.6181,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",410.0,0.6378,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",420.0,0.6579,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",430.0,0.6781,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",440.0,0.6986,—,polinomio de grado 2
+BD1Francis,"B/D1, Francis",444.1,0.707,—,polinomio de grado 2
+BDdFrancis,"B/Dd, Francis",54.9,0.0727,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",60.0,0.0805,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",70.0,0.0954,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",80.0,0.1098,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",90.0,0.1237,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",100.0,0.1371,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",110.0,0.15,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",120.0,0.1624,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",130.0,0.1744,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",140.0,0.1859,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",150.0,0.197,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",160.0,0.2077,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",170.0,0.218,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",180.0,0.2279,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",190.0,0.2374,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",200.0,0.2466,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",210.0,0.2554,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",220.0,0.2639,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",230.0,0.2721,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",240.0,0.28,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",250.0,0.2876,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",260.0,0.2949,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",270.0,0.302,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",280.0,0.3088,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",290.0,0.3154,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",300.0,0.3217,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",310.0,0.3279,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",320.0,0.3339,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",330.0,0.3397,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",340.0,0.3453,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",350.0,0.3508,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",360.0,0.3562,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",370.0,0.3615,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",380.0,0.3666,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",390.0,0.3717,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",400.0,0.3767,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",410.0,0.3816,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",420.0,0.3865,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",430.0,0.3914,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",440.0,0.3962,—,polinomio de grado 3
+BDdFrancis,"B/Dd, Francis",445.8,0.399,—,polinomio de grado 3
+alabesHelice,"Número de álabes z, hélice/Kaplan",400.0,7.0,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",410.0,6.94,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",420.0,6.88,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",430.0,6.82,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",440.0,6.76,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",450.0,6.7,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",460.0,6.64,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",470.0,6.58,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",480.0,6.52,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",490.0,6.46,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",500.0,6.4,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",510.0,6.34,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",520.0,6.28,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",530.0,6.22,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",540.0,6.16,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",550.0,6.1,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",560.0,6.04,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",570.0,5.98,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",580.0,5.92,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",590.0,5.86,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",600.0,5.8,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",610.0,5.74,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",620.0,5.68,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",630.0,5.62,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",640.0,5.56,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",650.0,5.5,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",660.0,5.44,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",670.0,5.38,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",680.0,5.32,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",690.0,5.26,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",700.0,5.2,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",710.0,5.14,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",720.0,5.08,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",730.0,5.02,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",740.0,4.96,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",750.0,4.9,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",760.0,4.84,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",770.0,4.78,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",780.0,4.72,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",790.0,4.66,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",800.0,4.6,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",810.0,4.54,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",820.0,4.48,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",830.0,4.42,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",840.0,4.36,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",850.0,4.3,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",860.0,4.24,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",870.0,4.18,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",880.0,4.12,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",890.0,4.06,álabes,recta entre extremos
+alabesHelice,"Número de álabes z, hélice/Kaplan",900.0,4.0,álabes,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",400.0,0.36,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",410.0,0.3608,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",420.0,0.3616,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",430.0,0.3624,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",440.0,0.3632,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",450.0,0.364,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",460.0,0.3648,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",470.0,0.3656,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",480.0,0.3664,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",490.0,0.3672,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",500.0,0.368,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",510.0,0.3688,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",520.0,0.3696,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",530.0,0.3704,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",540.0,0.3712,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",550.0,0.372,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",560.0,0.3728,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",570.0,0.3736,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",580.0,0.3744,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",590.0,0.3752,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",600.0,0.376,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",610.0,0.3768,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",620.0,0.3776,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",630.0,0.3784,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",640.0,0.3792,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",650.0,0.38,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",660.0,0.3808,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",670.0,0.3816,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",680.0,0.3824,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",690.0,0.3832,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",700.0,0.384,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",710.0,0.3848,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",720.0,0.3856,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",730.0,0.3864,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",740.0,0.3872,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",750.0,0.388,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",760.0,0.3888,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",770.0,0.3896,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",780.0,0.3904,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",790.0,0.3912,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",800.0,0.392,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",810.0,0.3928,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",820.0,0.3936,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",830.0,0.3944,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",840.0,0.3952,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",850.0,0.396,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",860.0,0.3968,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",870.0,0.3976,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",880.0,0.3984,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",890.0,0.3992,—,recta entre extremos
+BDHelice,"B/D, hélice/Kaplan",900.0,0.4,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",400.0,0.2,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",410.0,0.2036,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",420.0,0.2072,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",430.0,0.2108,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",440.0,0.2144,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",450.0,0.218,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",460.0,0.2216,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",470.0,0.2252,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",480.0,0.2288,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",490.0,0.2324,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",500.0,0.236,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",510.0,0.2396,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",520.0,0.2432,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",530.0,0.2468,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",540.0,0.2504,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",550.0,0.254,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",560.0,0.2576,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",570.0,0.2612,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",580.0,0.2648,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",590.0,0.2684,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",600.0,0.272,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",610.0,0.2756,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",620.0,0.2792,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",630.0,0.2828,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",640.0,0.2864,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",650.0,0.29,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",660.0,0.2936,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",670.0,0.2972,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",680.0,0.3008,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",690.0,0.3044,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",700.0,0.308,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",710.0,0.3116,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",720.0,0.3152,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",730.0,0.3188,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",740.0,0.3224,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",750.0,0.326,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",760.0,0.3296,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",770.0,0.3332,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",780.0,0.3368,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",790.0,0.3404,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",800.0,0.344,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",810.0,0.3476,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",820.0,0.3512,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",830.0,0.3548,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",840.0,0.3584,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",850.0,0.362,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",860.0,0.3656,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",870.0,0.3692,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",880.0,0.3728,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",890.0,0.3764,—,recta entre extremos
+Ca2Helice,"Coeficiente Ca², hélice/Kaplan",900.0,0.38,—,recta entre extremos
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",11.9,0.8459,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",13.7,0.8597,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",15.5,0.8626,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",17.3,0.8684,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",19.1,0.8727,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",20.8,0.8756,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",22.6,0.8793,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",24.4,0.8793,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",26.2,0.88,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",28.0,0.88,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",29.8,0.88,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",31.6,0.8793,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",33.4,0.8771,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",35.2,0.8727,—,puntos digitalizados
+rendimientoPelton,"Rendimiento η*, Pelton de un inyector (aproximado)",37.0,0.8684,—,puntos digitalizados

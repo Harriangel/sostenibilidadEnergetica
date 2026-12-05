@@ -1,0 +1,195 @@
+{
+  "alfa1Francis": {
+    "descripcion": "Ángulo α1* del distribuidor, Francis",
+    "unidad": "°",
+    "nsMin": 54.9,
+    "nsMax": 445.8,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.0581157,
+      -1.33963,
+      9.97124,
+      4.92528
+    ],
+    "errorRms": 0.102,
+    "errorMax": 0.304
+  },
+  "rendimientoFrancis": {
+    "descripcion": "Rendimiento η* = η(ns), Francis",
+    "unidad": "—",
+    "nsMin": 63.9,
+    "nsMax": 496.1,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      -0.00055946,
+      0.00808693,
+      -0.0479331,
+      0.120988,
+      0.841545
+    ],
+    "errorRms": 0.00126,
+    "errorMax": 0.0048
+  },
+  "rendimientoHelice": {
+    "descripcion": "Rendimiento η* = η(ns), hélice/Kaplan",
+    "unidad": "—",
+    "nsMin": 404.6,
+    "nsMax": 894.2,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      -0.000701909,
+      0.00969625,
+      -0.0526759,
+      1.06125
+    ],
+    "errorRms": 0.000319,
+    "errorMax": 0.00183
+  },
+  "alabesFrancis": {
+    "descripcion": "Número de álabes z, Francis",
+    "unidad": "álabes",
+    "nsMin": 54.9,
+    "nsMax": 445.8,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      -1.46597,
+      18.461
+    ],
+    "errorRms": 0.101,
+    "errorMax": 0.261
+  },
+  "DtD1Francis": {
+    "descripcion": "Dt/D1, Francis",
+    "unidad": "—",
+    "nsMin": 62.1,
+    "nsMax": 469.2,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.00661744,
+      -0.0798223,
+      0.44579,
+      0.410249
+    ],
+    "errorRms": 0.00464,
+    "errorMax": 0.015
+  },
+  "D2D1Francis": {
+    "descripcion": "≈D2/D1, Francis",
+    "unidad": "—",
+    "nsMin": 60.3,
+    "nsMax": 445.8,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.00206099,
+      -0.0537459,
+      0.398725,
+      0.108323
+    ],
+    "errorRms": 0.00344,
+    "errorMax": 0.0121
+  },
+  "U1Francis": {
+    "descripcion": "U1* (coeficiente de velocidad periférica), Francis",
+    "unidad": "—",
+    "nsMin": 54.9,
+    "nsMax": 445.8,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.00281638,
+      -0.0312179,
+      0.129352,
+      0.615946
+    ],
+    "errorRms": 0.0017,
+    "errorMax": 0.00702
+  },
+  "BD1Francis": {
+    "descripcion": "B/D1, Francis",
+    "unidad": "—",
+    "nsMin": 54.9,
+    "nsMax": 444.1,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.0113981,
+      0.105505,
+      0.01367
+    ],
+    "errorRms": 0.00661,
+    "errorMax": 0.0149
+  },
+  "BDdFrancis": {
+    "descripcion": "B/Dd, Francis",
+    "unidad": "—",
+    "nsMin": 54.9,
+    "nsMax": 445.8,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.00237215,
+      -0.03143,
+      0.187192,
+      -0.0210305
+    ],
+    "errorRms": 0.00474,
+    "errorMax": 0.0167
+  },
+  "alabesHelice": {
+    "descripcion": "Número de álabes z, hélice/Kaplan",
+    "unidad": "álabes",
+    "nsMin": 404.6,
+    "nsMax": 896.0,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      -0.596003,
+      9.40977
+    ],
+    "errorRms": 0.0271,
+    "errorMax": 0.164,
+    "rectaExtremos": {
+      "formula": "7.0 + -0.006·(ns − 400)",
+      "pendiente": -0.006,
+      "ordenada": 9.4,
+      "errorRms": 0.0453,
+      "errorMax": 0.119
+    }
+  },
+  "BDHelice": {
+    "descripcion": "B/D, hélice/Kaplan",
+    "unidad": "—",
+    "nsMin": 404.6,
+    "nsMax": 896.0,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.0105609,
+      0.311565
+    ],
+    "errorRms": 0.00122,
+    "errorMax": 0.00546,
+    "rectaExtremos": {
+      "formula": "0.36 + 8e-05·(ns − 400)",
+      "pendiente": 8.000000000000007e-05,
+      "ordenada": 0.32799999999999996,
+      "errorRms": 0.0039,
+      "errorMax": 0.0117
+    }
+  },
+  "Ca2Helice": {
+    "descripcion": "Coeficiente Ca², hélice/Kaplan",
+    "unidad": "—",
+    "nsMin": 404.6,
+    "nsMax": 896.0,
+    "variable": "x = ns/100",
+    "coeficientesDeMayorAMenorGrado": [
+      0.036518,
+      0.0491557
+    ],
+    "errorRms": 0.00101,
+    "errorMax": 0.00365,
+    "rectaExtremos": {
+      "formula": "0.2 + 0.00036·(ns − 400)",
+      "pendiente": 0.00035999999999999997,
+      "ordenada": 0.05600000000000002,
+      "errorRms": 0.00369,
+      "errorMax": 0.00822
+    }
+  }
+}

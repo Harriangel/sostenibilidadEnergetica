@@ -8,7 +8,7 @@ El proyecto empezó como un aplicativo para el caudal de diseño de una pequeña
 
 | Tecnología | Módulo | Qué calcula |
 |---|---|---|
-| Hidráulica (pequeña central) | `energias/hidraulica/` | Caudal de equipamiento (Qe) de energía máxima, canal de derivación y diámetro económico de la tubería forzada |
+| Hidráulica (pequeña central) | `energias/hidraulica/` | Caudal de equipamiento (Qe) de energía máxima, canal de derivación, diámetro económico y altura neta de la tubería forzada, y selección y diseño de la turbina (Pelton, Francis, Kaplan) |
 | Mareomotriz | `energias/mar/` | Pasos de agua al año, energía potencial y útil anual, y LCOE por valor presente con escenarios y sensibilidad |
 | Solar (recurso común) | `energias/solar/recursoSolar.py` | Lectura del TMY de NSRDB, posición del sol, irradiancia en un plano inclinado e inclinación óptima |
 | Solar térmica | `energias/solar/termica/` | Demanda de ACS y dimensionamiento de colectores por F-Chart (Klein o la correlación del informe del curso) |
@@ -47,12 +47,13 @@ La hoja de ruta de las demás tecnologías está en `docs/contextoProyecto.md`.
 ├── interfaz/
 │   ├── app.py              Página de inicio
 │   └── pages/
-│       ├── 1_Hidraulica.py   Hidráulica: caudal de equipamiento, canal y tubería
+│       ├── 1_Hidraulica.py   Hidráulica: caudal de equipamiento, canal, tubería y turbina
 │       ├── 2_Mareomotriz.py  Mareomotriz: energía anual y LCOE
 │       ├── 3_SolarTermica.py Solar térmica: recurso solar y ACS por F-Chart
 │       └── 4_Fotovoltaica.py Solar fotovoltaica: horas solares pico
 ├── scripts/
 │   ├── ejecutarHidraulica.py    Ejecución por consola de la hidráulica
+│   ├── ejecutarTurbinas.py      Ejecución por consola del diseño de turbinas
 │   ├── ejecutarMareomotriz.py   Ejecución por consola de la mareomotriz
 │   ├── ejecutarSolarTermica.py  Ejecución por consola de la solar térmica
 │   └── ejecutarFotovoltaica.py  Ejecución por consola de la fotovoltaica
@@ -82,12 +83,13 @@ python -m pip install -e .
 
 ```powershell
 python scripts\ejecutarHidraulica.py
+python scripts\ejecutarTurbinas.py
 python scripts\ejecutarMareomotriz.py
 python scripts\ejecutarSolarTermica.py
 python scripts\ejecutarFotovoltaica.py
 ```
 
-Los parámetros se editan al inicio de cada script. **Hidráulica:** Con los valores por defecto (CONAGUA, H = 150 m, Francis, η total = 0,88) imprime `Energía anual máxima: 1,516,526,226.3 kWh/año con Qe = 238.79 m³/s` y guarda los resultados en `outputs/hidraulica/`. **Mareomotriz:** con los valores por defecto (los del Excel de origen) imprime las salidas de la especificación, entre ellas `K21 Energía eléctrica anual kWh/año 22,911,539.81` y `K30 LCOE del caso base EUR/kWh 0.0739476`, y guarda la tabla de escenarios, el barrido de sensibilidad y sus gráficas en `outputs/mareomotriz/`. **Solar térmica:** con el TMY de Ciudad de México y la inclinación óptima (19°) dimensiona el ACS del hotel con Klein (22,91 m², 12 colectores, F = 0,699). **Fotovoltaica:** con los valores por defecto reproduce el Excel (7.280,46 kWh/año y factor de planta de 16,62 %). Ambos guardan sus resultados en `outputs/solar/`.
+Los parámetros se editan al inicio de cada script. **Hidráulica:** Con los valores por defecto (CONAGUA, H = 150 m, Francis, η total = 0,88) imprime `Energía anual máxima: 1,516,526,226.3 kWh/año con Qe = 238.79 m³/s` y guarda los resultados en `outputs/hidraulica/`. **Turbinas:** reproduce los casos del libro de turbinas (Pelton, Pelton_V2, Francis y Kaplan de Aschach) y guarda las gráficas en `outputs/hidraulica/turbinas/`. **Mareomotriz:** con los valores por defecto (los del Excel de origen) imprime las salidas de la especificación, entre ellas `K21 Energía eléctrica anual kWh/año 22,911,539.81` y `K30 LCOE del caso base EUR/kWh 0.0739476`, y guarda la tabla de escenarios, el barrido de sensibilidad y sus gráficas en `outputs/mareomotriz/`. **Solar térmica:** con el TMY de Ciudad de México y la inclinación óptima (19°) dimensiona el ACS del hotel con Klein (22,91 m², 12 colectores, F = 0,699). **Fotovoltaica:** con los valores por defecto reproduce el Excel (7.280,46 kWh/año y factor de planta de 16,62 %). Ambos guardan sus resultados en `outputs/solar/`.
 
 ### Interfaz web (Streamlit)
 
@@ -97,7 +99,7 @@ python -m streamlit run interfaz\app.py
 
 Se abre el navegador en `http://localhost:8501`. La página de inicio describe la plataforma y las tecnologías disponibles; cada tecnología tiene su página en la barra lateral. La primera vez Streamlit puede pedir un correo en la consola; se puede dejar vacío y pulsar Enter. Para cerrar la interfaz, `Ctrl + C` en la consola.
 
-La página **Hidráulica** tiene tres pestañas: **1. Caudal de equipamiento**, **2. Canal de derivación** y **3. Tubería forzada**. Las dos últimas usan como caudal de diseño el caudal de equipamiento (Qe) de energía máxima del módulo 1, por lo que este debe calcularse primero.
+La página **Hidráulica** tiene cuatro pestañas: **1. Caudal de equipamiento**, **2. Canal de derivación**, **3. Tubería forzada** (con la pérdida por fricción y la altura neta) y **4. Turbina** (selección por velocidad específica y diseño de la Pelton, la Kaplan o la Francis). Las pestañas 2 y 3 usan como caudal de diseño el caudal de equipamiento (Qe) de energía máxima del módulo 1, por lo que este debe calcularse primero; la 4 puede usar el Qe y la altura neta, o valores manuales.
 
 En la barra lateral se elige la fuente (IDEAM o CONAGUA), el archivo (de la carpeta `data/hidraulica` o subiendo uno) y los parámetros del cálculo; el botón **Calcular** muestra las métricas principales, las gráficas y las tablas. Cada gráfica y tabla tiene su botón de descarga (PNG, SVG o CSV), y el botón **Guardar resultados en la carpeta outputs** exporta todo a `outputs/hidraulica/`, igual que la ejecución por consola.
 
@@ -302,7 +304,7 @@ Si se indica un valor en `pasoQe`, se usa ese paso sin importar el caudal.
 | `nombreArchivo` | Archivo en `data/hidraulica/`; con `None` se usa el de la fuente | None |
 | `minDiasPorPeriodo` | Días con dato mínimos para incluir un periodo | 300 |
 | `saltoNeto` | Salto neto H (m) | 10 |
-| `tipoTurbina` | Pelton, Ossberger, Kaplan, Semikaplan, Francis o Hélice | Kaplan |
+| `tipoTurbina` | Pelton, Ossberger (Michell-Banki), Kaplan, Semikaplan, Francis o Hélice | Kaplan |
 | `unidadEnergia` | `W`, `kW`, `MW` o `GW` (energía en Wh, kWh, MWh o GWh) | kW |
 | `densidadAgua` | Densidad del agua ρ (kg/m³) | 1000 |
 | `gravedad` | Aceleración de la gravedad g (m/s²) | 9.8 |
@@ -316,7 +318,7 @@ Factor K por tipo de turbina:
 | Turbina | K |
 |---|---|
 | Pelton | 0.10 |
-| Ossberger | 0.15 |
+| Ossberger (Michell-Banki) | 0.15 |
 | Kaplan | 0.22 |
 | Semikaplan | 0.35 |
 | Francis | 0.35 |
@@ -384,6 +386,37 @@ e  = (D + 508) / 400                   espesor, con D y e en mm
 Tabla de rugosidad absoluta (ε usado en el cálculo, en mm): vidrio y plástico 0; PVC 0,0015; concreto 4,95 (valor medio del rango 0,9 a 9); goma lisa 0,01; tubería de cobre o bronce 0,0015; hierro fundido 0,26; hierro galvanizado 0,15; hierro forjado 0,046; acero inoxidable 0,002; acero comercial 0,045. También se puede ingresar un valor propio.
 
 La correlación del costo de la tubería está en dólares: si se cambia la moneda, el precio de la energía debe ingresarse en esa moneda y la tasa de cambio convierte el costo de la tubería.
+
+Con la longitud L y el salto bruto Hb, la pestaña calcula la pérdida por fricción hf = f·(L/D)·v²/(2g) con el diámetro económico y la altura neta Hn = Hb − hf, que usa la pestaña de la turbina.
+
+### Turbinas
+
+Implementa `docs/especificaciones/hidraulica/turbinas/Diseno_turbinas.md`, el análisis del libro del curso `Diseño_de_una_turbina.xlsx`, y reproduce sus hojas con tolerancia relativa 1e-9.
+
+| Clase | Archivo | Qué calcula |
+|---|---|---|
+| `DisenoTuberiaForzada.calcularAlturaNeta` | `disenoTuberiaForzada.py` | Pérdida por fricción hf = f·(L/D)·v²/(2g) y altura neta Hn = Hb − hf |
+| `VelocidadEspecifica`, `VelocidadSincronica`, `SeleccionTurbina` | `seleccionTurbina.py` | ns = n·√Pe(CV)/H^1,25, Ωs, velocidad sincrónica n = 60·f/p y tipos candidatos por ns, con advertencia si el salto queda fuera del rango del tipo |
+| `CurvasDisenoAguera` | `curvasAguera.py` | Curvas digitalizadas del gráfico de Agüera Soriano (2001): rendimiento η*, relaciones de la Francis y de la hélice/Kaplan |
+| `TurbinaPelton` | `turbinaPelton.py` | Triángulos de velocidad, pérdidas, altura de Euler y rendimiento hidráulico; rodete por diámetro o por u/v1; chorro por inyector, cucharas, potencia y ns |
+| `TurbinaFrancis` | `turbinaFrancis.py` | Problema inverso: altura, caudal, triángulos y ángulos (en grados) a partir de la geometría del rodete |
+| `TurbinaKaplan` | `turbinaKaplan.py` | ns, Ωs, caudal y diámetros con los coeficientes del gráfico de Agüera Soriano o dados como entrada |
+| `GraficadorTurbinas` | `graficadorTurbinas.py` | Gráfica de selección por ns, curvas de Agüera con el ns marcado y triángulos de velocidad |
+
+Valores de referencia (hojas del libro):
+
+| Caso | Resultado |
+|---|---|
+| Tubería de `Pelton_V2` (D = 1,1 m, v = 5 m/s, L = 630 m, ε = 0,2 mm, Hb = 400 m) | f = 0,0136770; hf = 9,99132 m; Hn = 390,0087 m |
+| `Pelton` (H = 200 m, n = 600 rpm, D = 0,83 m, kv = 0,97) | β2 = 41,26°; Ht = 161,508 m; ηh = 0,80754 |
+| `Pelton_V2` (n = 500 rpm, kv = 0,98, u/v1 = 0,46, η = 0,92) | Pe = 16,708 MW; Dm = 1,5055 m; d = 0,2657 m; 9 cucharas; ηh = 0,883568 |
+| `Francis` (D1 = 0,38 m, D2 = 0,26 m, b1 = 0,06 m, b2 = 0,18 m, 186 kW, 950 rpm) | H = 40,467 m; Q = 0,53122 m³/s; α1 = 21,42°; β2 = 15,61°; ns ≈ 148 |
+| `Kaplan` de Aschach (H = 17,5 m, 100.000 CV, 68,2 rpm), coeficientes del Excel | ns = 602,54; Q = 455,77 m³/s; De = 8,551 m; Di = 3,420 m |
+| Aschach con el gráfico de Agüera Soriano | z = 6; Ca² = 0,2729; η* = 0,9423; De = 8,437 m; Di = 3,375 m |
+
+Decisiones de la especificación: la turbina se selecciona por ns y se advierte si el salto queda fuera del rango del tipo; la Kaplan usa el gráfico de Agüera Soriano (la tabla por salto queda como referencia); la turbina de flujo cruzado se llama «Ossberger (Michell-Banki)»; el tubo de descarga solo se documenta.
+
+La consola `python scripts\ejecutarTurbinas.py` reproduce los casos del libro y guarda las gráficas en `outputs/hidraulica/turbinas/`.
 
 ### Resultados (carpeta `outputs/hidraulica`)
 

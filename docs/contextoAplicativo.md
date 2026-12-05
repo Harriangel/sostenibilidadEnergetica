@@ -8,15 +8,16 @@ El aplicativo se desarrolló en conversaciones con Claude entre octubre y noviem
 
 ## 1. Propósito
 
-Determinar, a partir de la serie histórica de caudales medios diarios de una estación hidrológica, el **caudal de equipamiento (Qe)** que maximiza la energía anual de una potencial pequeña central hidroeléctrica. Con ese Qe como caudal de diseño, dimensionar el **canal de derivación** y el **diámetro económico de la tubería forzada**.
+Determinar, a partir de la serie histórica de caudales medios diarios de una estación hidrológica, el **caudal de equipamiento (Qe)** que maximiza la energía anual de una potencial pequeña central hidroeléctrica. Con ese Qe como caudal de diseño, dimensionar el **canal de derivación**, el **diámetro económico de la tubería forzada** y, desde la v4.3.0, **seleccionar y diseñar la turbina**.
 
-Tiene tres módulos:
+Tiene cuatro módulos:
 
 | Módulo | Qué calcula | Entrada principal | Salida principal |
 |---|---|---|---|
 | 1. Caudal de equipamiento | Curva de caudal clasificado promedio, energía anual por Qe y Qe óptimo | CSV de caudales diarios (IDEAM o CONAGUA) | Qe de energía máxima y energía anual |
 | 2. Canal de derivación | Sección trapezoidal por Manning | Qe del módulo 1 | Profundidad, velocidad y número de Froude |
-| 3. Tubería forzada | Diámetro económico iterando con Colebrook | Qe del módulo 1 | Diámetro, velocidad, f, costo y espesor |
+| 3. Tubería forzada | Diámetro económico iterando con Colebrook; pérdida por fricción y altura neta (v4.3.0) | Qe del módulo 1 | Diámetro, velocidad, f, costo, espesor, hf y Hn |
+| 4. Turbina (v4.3.0) | Velocidad específica, tipo de turbina y diseño de la Pelton, la Francis (inverso) y la Kaplan | Qe y Hn | Candidatas, triángulos, rendimiento y dimensiones; ver `especificaciones/hidraulica/turbinas/Diseno_turbinas.md` |
 
 Se usa de dos maneras:
 - **Consola:** `python scripts\analisisCaudalDiseno.py`, con los parámetros editables al final del archivo. Solo ejecuta el módulo 1.
@@ -96,7 +97,7 @@ Eanual  = Σ Ediaria de las 365 filas          [Wh/año]
 | Turbina | K |
 |---|---|
 | Pelton | 0,10 |
-| Ossberger | 0,15 |
+| Ossberger (Michell-Banki) | 0,15 |
 | Kaplan | 0,22 |
 | Semikaplan | 0,35 |
 | Francis | 0,35 |
@@ -222,10 +223,15 @@ Las tres versiones (1, 2 y 3) dan resultados idénticos en el módulo 1; los CSV
 | # | Tema | Estado |
 |---|---|---|
 | 1 | **Cola de la curva promedio.** Los días faltantes quedan al final de la clasificación, así que las últimas posiciones se promedian con pocos periodos y la curva deja de ser decreciente (en CONAGUA sube en 14 posiciones; la posición 365 depende de un solo periodo). Afecta el caudal mínimo, desde donde arranca Qe. | Propuesta sin decidir: asignar a cada periodo todas las posiciones por porcentaje de excedencia |
-| 2 | **El módulo 3 no calcula pérdidas.** Sin longitud ni salto bruto no hay hf ni altura neta. | Propuesta sin decidir: agregar L y salto bruto, hf = f·(L/D)·v²/(2g), Hn = Hb − hf, y una tabla de barrido D–V |
+| 2 | **El módulo 3 no calculaba pérdidas.** | Resuelto en la v4.3.0: L y salto bruto, hf = f·(L/D)·v²/(2g) y Hn = Hb − hf. Queda pendiente la tabla de barrido D–V |
 | 3 | El costo c y el espesor e no dependen de la presión; en saltos altos probablemente se subestiman. | Abierto |
 | 4 | Constantes del costo, el espesor y el diámetro económico tomadas del Excel original. | Confirmar la fuente bibliográfica |
 | 5 | Paso de Qe para caudales ≥ 2000 m³/s no definido por la regla (se usa 50). | Abierto |
 | 6 | `outputs/` se sobrescribe en cada ejecución, aunque cambie la fuente. | Propuesta: subcarpeta por archivo o tecnología |
 | 7 | La interfaz no tiene control de acceso. | Solo si se publica en red |
 | 8 | En `Clase_3_Ecuación_de_Colebrook.xlsx` se detectaron errores que no se incorporaron al aplicativo: f de la fila 47 (D = 0,7 m, V = 5 m/s) es la rugosidad relativa copiada; hf multiplica por g·0,01 en vez de dividir entre 2g (−3,96 %); el bloque Pelton tiene errores de fórmula (√, grados/radianes, diámetro del chorro). | Corregir solo si se incorpora el bloque |
+| 9 | **Esquema de eficiencias de la turbina.** Definir ηh, ηv, ηm y ηgenerador y su producto como η global; hoy cada hoja del libro de turbinas usa una distinta (en `Pelton_V2` la global, 0,92, supera la hidráulica, 0,884) | Abierto (especificación de turbinas, §7.1); la Pelton advierte cuando ocurre |
+| 10 | **Diseño directo de la Francis** (H y Q → geometría): el libro solo resuelve el problema inverso; las relaciones del gráfico de Agüera Soriano se muestran como referencia porque falta confirmar el significado de U1*, Dt y Dd | Abierto |
+| 11 | **Tubo de aspiración y cavitación:** metodología documentada (ecuaciones 24 a 26), sin cálculo; faltan Pa o la altitud, Pv o la temperatura, el modelo de hL,des, el área de salida y el margen de seguridad | Abierto |
+| 12 | **Fuentes de los coeficientes de las turbinas:** tabla de selección por ns, tabla de la Kaplan por salto, proporciones y número de cucharas, tubo de descarga, y capítulo y página del gráfico de Agüera Soriano | Abierto |
+| 13 | **Triángulos de la Kaplan**, número de álabes del distribuidor y altura de aspiración | Abierto |

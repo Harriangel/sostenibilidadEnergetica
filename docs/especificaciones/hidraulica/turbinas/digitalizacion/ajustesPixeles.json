@@ -1,0 +1,217 @@
+{
+  "calibracion": {
+    "pxPorNs": 0.5576491228070176,
+    "pxNs0": 122.37368421052629,
+    "pxPorRelacion": -275.6376068376067,
+    "pxRelacion0": 702.7008547008544,
+    "errorMaxCuadriculaXpx": 0.96,
+    "errorMaxCuadriculaYpx": 0.63
+  },
+  "curvas": {
+    "alfa1Francis": {
+      "descripcion": "Ángulo α1* del distribuidor, Francis",
+      "eje": "alfa1",
+      "unidad": "°",
+      "nsMin": 54.9,
+      "nsMax": 445.8,
+      "puntos": 198,
+      "grado": 3,
+      "coeficientesRelacion": [
+        5.84696418355834e-10,
+        -1.3424519138921131e-06,
+        0.0009977928664235687,
+        2.249208949364212
+      ],
+      "errorMaxAjusteRelacion": 0.003,
+      "errorRmsAjusteRelacion": 0.001
+    },
+    "rendimientoFrancis": {
+      "descripcion": "Rendimiento η* = η(ns), Francis",
+      "eje": "rendimiento",
+      "unidad": "—",
+      "nsMin": 63.9,
+      "nsMax": 496.1,
+      "puntos": 147,
+      "grado": 4,
+      "coeficientesRelacion": [
+        -2.791729495537985e-11,
+        4.036895460559792e-08,
+        -2.3940358476110166e-05,
+        0.006045384118019724,
+        1.7079188470922568
+      ],
+      "errorMaxAjusteRelacion": 0.024,
+      "errorRmsAjusteRelacion": 0.0063
+    },
+    "rendimientoHelice": {
+      "descripcion": "Rendimiento η* = η(ns), hélice/Kaplan",
+      "eje": "rendimiento",
+      "unidad": "—",
+      "nsMin": 404.6,
+      "nsMax": 894.2,
+      "puntos": 232,
+      "grado": 3,
+      "coeficientesRelacion": [
+        -3.509595847452753e-09,
+        4.848304325039052e-06,
+        -0.0026339736018851354,
+        2.806325453539134
+      ],
+      "errorMaxAjusteRelacion": 0.0092,
+      "errorRmsAjusteRelacion": 0.0016
+    },
+    "alabesFrancis": {
+      "descripcion": "Número de álabes z, Francis",
+      "eje": "alabesFrancis",
+      "unidad": "álabes",
+      "nsMin": 54.9,
+      "nsMax": 445.8,
+      "puntos": 192,
+      "grado": 1,
+      "coeficientesRelacion": [
+        -0.0007329590784549417,
+        1.7230457811591076
+      ],
+      "errorMaxAjusteRelacion": 0.013,
+      "errorRmsAjusteRelacion": 0.0051
+    },
+    "DtD1Francis": {
+      "descripcion": "Dt/D1, Francis",
+      "eje": "relacion",
+      "unidad": "—",
+      "nsMin": 62.1,
+      "nsMax": 469.2,
+      "puntos": 203,
+      "grado": 3,
+      "coeficientesRelacion": [
+        6.616320142524309e-09,
+        -7.981417947494734e-06,
+        0.004457746721553271,
+        0.4102537987497645
+      ],
+      "errorMaxAjusteRelacion": 0.015,
+      "errorRmsAjusteRelacion": 0.0046
+    },
+    "D2D1Francis": {
+      "descripcion": "≈D2/D1, Francis",
+      "eje": "relacion",
+      "unidad": "—",
+      "nsMin": 60.3,
+      "nsMax": 445.8,
+      "puntos": 150,
+      "grado": 3,
+      "coeficientesRelacion": [
+        2.0604157260420496e-09,
+        -5.3741715702157504e-06,
+        0.003987132284868187,
+        0.10833202467993353
+      ],
+      "errorMaxAjusteRelacion": 0.0121,
+      "errorRmsAjusteRelacion": 0.0034
+    },
+    "U1Francis": {
+      "descripcion": "U1* (coeficiente de velocidad periférica), Francis",
+      "eje": "relacion",
+      "unidad": "—",
+      "nsMin": 54.9,
+      "nsMax": 445.8,
+      "puntos": 195,
+      "grado": 3,
+      "coeficientesRelacion": [
+        2.82365676605145e-09,
+        -3.1268226975719776e-06,
+        0.0012945235301341483,
+        0.615892721903795
+      ],
+      "errorMaxAjusteRelacion": 0.007,
+      "errorRmsAjusteRelacion": 0.0017
+    },
+    "BD1Francis": {
+      "descripcion": "B/D1, Francis",
+      "eje": "relacion",
+      "unidad": "—",
+      "nsMin": 54.9,
+      "nsMax": 444.1,
+      "puntos": 195,
+      "grado": 2,
+      "coeficientesRelacion": [
+        1.1396091660529672e-06,
+        0.001055143717619977,
+        0.013661093694740098
+      ],
+      "errorMaxAjusteRelacion": 0.0149,
+      "errorRmsAjusteRelacion": 0.0066
+    },
+    "BDdFrancis": {
+      "descripcion": "B/Dd, Francis",
+      "eje": "relacion",
+      "unidad": "—",
+      "nsMin": 54.9,
+      "nsMax": 445.8,
+      "puntos": 195,
+      "grado": 3,
+      "coeficientesRelacion": [
+        2.37061735695023e-09,
+        -3.142046989825606e-06,
+        0.0018717596221853215,
+        -0.02102471308292236
+      ],
+      "errorMaxAjusteRelacion": 0.0167,
+      "errorRmsAjusteRelacion": 0.0047
+    },
+    "alabesHelice": {
+      "descripcion": "Número de álabes z, hélice/Kaplan",
+      "eje": "alabesHelice",
+      "unidad": "álabes",
+      "nsMin": 404.6,
+      "nsMax": 896.0,
+      "puntos": 245,
+      "grado": 1,
+      "coeficientesRelacion": [
+        -0.0005960075640130407,
+        0.9409817412937328
+      ],
+      "errorMaxAjusteRelacion": 0.0164,
+      "errorRmsAjusteRelacion": 0.0027
+    },
+    "BDHelice": {
+      "descripcion": "B/D, hélice/Kaplan",
+      "eje": "relacion",
+      "unidad": "—",
+      "nsMin": 404.6,
+      "nsMax": 896.0,
+      "puntos": 245,
+      "grado": 1,
+      "coeficientesRelacion": [
+        0.00010567568142039046,
+        0.3115202144511088
+      ],
+      "errorMaxAjusteRelacion": 0.0054,
+      "errorRmsAjusteRelacion": 0.0012
+    },
+    "Ca2Helice": {
+      "descripcion": "Coeficiente Ca², hélice/Kaplan",
+      "eje": "relacion",
+      "unidad": "—",
+      "nsMin": 404.6,
+      "nsMax": 896.0,
+      "puntos": 245,
+      "grado": 1,
+      "coeficientesRelacion": [
+        0.00036517847276924966,
+        0.04915722023012686
+      ],
+      "errorMaxAjusteRelacion": 0.0036,
+      "errorRmsAjusteRelacion": 0.001
+    },
+    "rendimientoPelton": {
+      "descripcion": "Rendimiento η*, Pelton de un inyector",
+      "eje": "rendimiento",
+      "unidad": "—",
+      "nsMin": 11.9,
+      "nsMax": 37.0,
+      "puntos": 15,
+      "grado": null
+    }
+  }
+}

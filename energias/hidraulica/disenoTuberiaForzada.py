@@ -55,6 +55,7 @@ class DisenoTuberiaForzada:
         moneda: str = "USD",
         tasaCambio: float = 1.0,
         maxIteraciones: int = 100,
+        gravedad: float = 9.8,
     ):
         if metodoFriccion not in self.metodosFriccion:
             raise ValueError(f"Método '{metodoFriccion}' no válido. Opciones: {', '.join(self.metodosFriccion)}.")
@@ -70,10 +71,12 @@ class DisenoTuberiaForzada:
             ("tolerancia", tolerancia),
             ("velocidad inicial", velocidadInicial),
             ("tasa de cambio", tasaCambio),
+            ("gravedad", gravedad),
         ):
             if valor <= 0:
                 raise ValueError(f"La {nombre} debe ser positiva.")
         self.rugosidadMm = rugosidadMm
+        self.gravedad = gravedad
         self.rugosidad = rugosidadMm / 1000  # m
         self.densidadAgua = densidadAgua
         self.viscosidad = viscosidad
@@ -193,6 +196,45 @@ class DisenoTuberiaForzada:
             "factorFriccion": self.calcularFriccion(reynolds, rugosidadRelativa),
             "costoTuberia": self.calcularCostoTuberia(diametro),
             "espesor": self.calcularEspesor(diametro),
+        }
+
+    # ------------------------------------------------------------------
+    # Pérdidas por fricción y altura neta
+    # ------------------------------------------------------------------
+    @staticmethod
+    def caudalDesdeVelocidad(velocidad: float, diametro: float) -> float:
+        """Q = v · π · D² / 4 (m³/s)."""
+        return velocidad * math.pi * diametro**2 / 4
+
+    def calcularAlturaNeta(self, caudal: float, diametro: float, longitud: float, saltoBruto: float) -> dict:
+        """Pérdida por fricción (Darcy-Weisbach) y altura neta de una tubería de diámetro dado.
+
+        hf = f · (L/D) · v² / (2g)  ≡  f · 8·L·Q² / (g·π²·D⁵);   Hn = Hb − hf
+        f con el método de fricción elegido (Colebrook-White por defecto; laminar si Re < 2000).
+        """
+        for nombre, valor in (("caudal", caudal), ("diámetro", diametro), ("longitud", longitud), ("salto bruto", saltoBruto)):
+            if valor <= 0:
+                raise ValueError(f"El valor de {nombre} debe ser positivo (se recibió {valor}).")
+        paso = self.evaluarDiametro(caudal, diametro)
+        velocidad = paso["velocidad"]
+        perdida = paso["factorFriccion"] * (longitud / diametro) * velocidad**2 / (2 * self.gravedad)
+        if perdida >= saltoBruto:
+            raise ValueError(
+                f"La pérdida por fricción ({perdida:.2f} m) iguala o supera el salto bruto ({saltoBruto:g} m): "
+                "la tubería es demasiado estrecha o larga."
+            )
+        return {
+            "diametro": diametro,
+            "longitud": longitud,
+            "saltoBruto": saltoBruto,
+            "velocidad": velocidad,
+            "reynolds": paso["reynolds"],
+            "regimen": paso["regimen"],
+            "rugosidadRelativa": paso["rugosidadRelativa"],
+            "factorFriccion": paso["factorFriccion"],
+            "perdidaFriccion": perdida,
+            "alturaNeta": saltoBruto - perdida,
+            "perdidaRelativa": perdida / saltoBruto,
         }
 
     # ------------------------------------------------------------------

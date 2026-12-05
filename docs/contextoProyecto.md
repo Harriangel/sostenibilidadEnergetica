@@ -15,7 +15,7 @@ Los cálculos de cada tecnología se estudian primero en Excel. Luego se convier
 
 | Tecnología | Estado del estudio | Estado en el aplicativo |
 |---|---|---|
-| Hidráulica (pequeña central) | En estudio | Implementada: caudal de equipamiento, canal de derivación, tubería forzada (v3.0.0; en `energias/hidraulica/` desde la v4.0.0) |
+| Hidráulica (pequeña central) | En estudio | Implementada: caudal de equipamiento, canal de derivación, tubería forzada (v3.0.0; en `energias/hidraulica/` desde la v4.0.0); altura neta y turbinas Pelton, Francis y Kaplan (v4.3.0) |
 | Mareomotriz | Estudiada; especificación lista | Implementada: energía anual y LCOE con escenarios y sensibilidad (v4.1.0, `energias/mar/`) |
 | Solar fotovoltaica | Estudiada | Implementada: energía útil por horas solares pico (v4.2.0, `energias/solar/fotovoltaica/`) |
 | Solar térmica | Estudiada | Implementada: recurso solar y ACS por F-Chart (v4.2.0, `energias/solar/`); albercas pendiente |
@@ -59,7 +59,7 @@ Las energías del mar (mareomotriz, corrientes marinas, undimotriz) se agrupan e
 │   ├── contextoAplicativo.md      módulo hidráulico (historia, decisiones, pendientes)
 │   ├── contextoProyecto.md        este documento
 │   └── especificaciones/
-│       ├── hidraulica/            Excel de canal y tubería; Excel de Colebrook
+│       ├── hidraulica/            Excel de canal y tubería; Excel de Colebrook; turbinas/ (diseño de turbinas y gráfico de Agüera)
 │       ├── mar/                   especificación y Excel de la mareomotriz
 │       └── solar/                 recurso solar, F-Chart para ACS y fotovoltaica
 ├── energias/                      paquete de cálculo (sin Streamlit)

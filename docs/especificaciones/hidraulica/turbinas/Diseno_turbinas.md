@@ -29,6 +29,8 @@ Las figuras están en la carpeta `figuras/`, junto a este documento.
 3. **Nombre de la turbina de flujo cruzado:** "Ossberger (Michell-Banki)".
 4. **Tubo de descarga:** se documenta la metodología, pero no se incluyen ejercicios ni pruebas mientras no haya un ejemplo concreto (sección 6).
 
+**Estado de la implementación (v4.3.0):** implementadas la altura neta (`DisenoTuberiaForzada.calcularAlturaNeta`), la selección por ns (`seleccionTurbina.py`), las curvas de Agüera Soriano (`curvasAguera.py`) y las turbinas Pelton, Francis (problema inverso) y Kaplan (`turbinaPelton.py`, `turbinaFrancis.py`, `turbinaKaplan.py`), con las pruebas de la sección 9.1. Quedan pendientes el tubo de descarga, el diseño directo de la Francis y el esquema único de eficiencias.
+
 ---
 
 ## 1. Hoja `Pelton`

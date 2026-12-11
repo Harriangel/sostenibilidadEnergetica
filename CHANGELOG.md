@@ -11,6 +11,10 @@ Las versiones 1.0.0 a 3.0.0 se desarrollaron fuera de Git (octubre y noviembre d
 
 ## [Sin publicar]
 
+### Documentación
+- Especificación de la caracterización del viento y de las corrientes marinas en `docs/especificaciones/vientoCorrientes/`: metodología, adaptación a la plataforma con diez correcciones y valores de referencia verificados (Escuintla, Cozumel y Providencia).
+- Datos: serie horaria de NASA POWER de Providencia (2025, 50 m) en `data/eolica/` y reanálisis GLORYS12V1 diario de Cozumel (1993–2025) en `data/mar/`.
+
 ## [4.3.0]: diseño de turbinas hidráulicas
 
 Añade al módulo hidráulico la altura neta de la tubería y la selección y el diseño de la turbina, a partir del libro del curso `Diseño_de_una_turbina.xlsx`. Los resultados de los módulos 1 a 3 no cambian.

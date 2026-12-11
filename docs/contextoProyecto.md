@@ -20,9 +20,9 @@ Los cálculos de cada tecnología se estudian primero en Excel. Luego se convier
 | Solar fotovoltaica | Estudiada | Implementada: energía útil por horas solares pico (v4.2.0, `energias/solar/fotovoltaica/`) |
 | Solar térmica | Estudiada | Implementada: recurso solar y ACS por F-Chart (v4.2.0, `energias/solar/`); albercas pendiente |
 | Solar de concentración | Estudiada | Pendiente |
-| Eólica (en tierra) | Estudiada | Pendiente |
+| Eólica (en tierra) | Estudiada; especificación lista (`especificaciones/vientoCorrientes/`) | Pendiente |
 | Biomasa | Estudiada | Pendiente |
-| Corrientes marinas | Por estudiar | Pendiente |
+| Corrientes marinas | Estudiada; especificación lista (`especificaciones/vientoCorrientes/`) | Pendiente |
 | Undimotriz (olas) | Por estudiar | Pendiente |
 | Eólica marina (offshore) | Por estudiar | Pendiente |
 | Geotermia | Por estudiar | Pendiente |

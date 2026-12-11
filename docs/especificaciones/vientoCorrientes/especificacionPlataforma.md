@@ -56,7 +56,7 @@ Tolerancia relativa 1 × 10⁻³ salvo indicación.
 
 ### 4.1 Escuintla (sección 11.2 de la metodología): verificado
 
-Se reproducen los 17 valores del viento, el filtro IQR (0 eliminados, límites 3,2438 y 12,5204 m/s) y el parque de 2 × 2 (con la corrección A no cambia nada: P(v > 22 m/s) = 1 × 10⁻⁴²):
+Se reproducen los 17 valores del viento, el filtro IQR (0 eliminados, límites 3,2438 y 12,5204 m/s) y el parque de 2 × 2 (con la corrección A la discretización llega al percentil 99,999, 14,3 m/s, en lugar del corte de 22 m/s: E1 pasa de 8.274,6 a 8.274,4 MWh, un 0,003 %, dentro de la tolerancia de 0,5 %; P(v > 22 m/s) = 1 × 10⁻⁴²):
 
 | Cp | E1 (MWh) | Filas paralelas | Tresbolillo |
 |---|---|---|---|

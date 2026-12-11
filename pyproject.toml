@@ -16,7 +16,8 @@ dependencies = [
 
 [project.optional-dependencies]
 interfaz = ["streamlit"]
-pruebas = ["pytest", "streamlit"]
+mar = ["xarray", "netCDF4"]  # lectura de NetCDF de Copernicus Marine (corrientes)
+pruebas = ["pytest", "streamlit", "xarray", "netCDF4"]
 
 [tool.setuptools.packages.find]
 include = ["energias*"]

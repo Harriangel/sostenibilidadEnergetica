@@ -20,9 +20,9 @@ Los cálculos de cada tecnología se estudian primero en Excel. Luego se convier
 | Solar fotovoltaica | Estudiada | Implementada: energía útil por horas solares pico (v4.2.0, `energias/solar/fotovoltaica/`) |
 | Solar térmica | Estudiada | Implementada: recurso solar y ACS por F-Chart (v4.2.0, `energias/solar/`); albercas pendiente |
 | Solar de concentración | Estudiada | Pendiente |
-| Eólica (en tierra) | Estudiada | Pendiente |
+| Eólica (en tierra) | Estudiada; especificación lista (`especificaciones/vientoCorrientes/`) | Implementada: recurso, Weibull, energía de la turbina y parque con estela de Jensen (v4.4.0, `energias/eolica/`) |
 | Biomasa | Estudiada | Pendiente |
-| Corrientes marinas | Por estudiar | Pendiente |
+| Corrientes marinas | Estudiada; especificación lista (`especificaciones/vientoCorrientes/`) | Implementada: recurso de Copernicus Marine y energía de una turbina de corriente (v4.4.0, `energias/mar/corrientes.py`) |
 | Undimotriz (olas) | Por estudiar | Pendiente |
 | Eólica marina (offshore) | Por estudiar | Pendiente |
 | Geotermia | Por estudiar | Pendiente |
@@ -61,15 +61,20 @@ Las energías del mar (mareomotriz, corrientes marinas, undimotriz) se agrupan e
 │   └── especificaciones/
 │       ├── hidraulica/            Excel de canal y tubería; Excel de Colebrook; turbinas/ (diseño de turbinas y gráfico de Agüera)
 │       ├── mar/                   especificación y Excel de la mareomotriz
-│       └── solar/                 recurso solar, F-Chart para ACS y fotovoltaica
+│       ├── solar/                 recurso solar, F-Chart para ACS y fotovoltaica
+│       └── vientoCorrientes/      metodología del viento y las corrientes, adaptación y datos de referencia
 ├── energias/                      paquete de cálculo (sin Streamlit)
 │   ├── comun/
 │   │   ├── economia.py            valor presente, factor de recuperación de capital, LCOE
 │   │   ├── unidades.py            factores W/kW/MW/GW y J↔Wh
-│   │   └── graficos.py            guardado de figuras, conversión a bytes y formatos de eje
+│   │   ├── graficos.py            guardado de figuras, conversión a bytes y formatos de eje
+│   │   ├── recursoCinetico.py     Weibull, discretización, turbina y energía (viento y agua)
+│   │   └── graficadorRecursoCinetico.py
+│   ├── eolica/                    lectores de viento, estela de Jensen y AnalisisEolico
 │   ├── hidraulica/                lector, procesador, calculadora, canal, tubería, clase principal
 │   ├── mar/
-│   │   └── mareomotriz.py
+│   │   ├── mareomotriz.py
+│   │   └── corrientes.py          lector de Copernicus Marine y AnalisisCorrientes
 │   └── solar/                     recurso solar común, termica/ y fotovoltaica/
 ├── interfaz/
 │   ├── app.py                     página de inicio
@@ -83,7 +88,7 @@ Las energías del mar (mareomotriz, corrientes marinas, undimotriz) se agrupan e
 Estado: la estructura se implementó en la v4.0.0; `energias/comun/economia.py` y `energias/mar/` llegaron con la mareomotriz (v4.1.0). Convenciones adoptadas al implementarla:
 - Script de consola por tecnología: `scripts/ejecutar<Tecnologia>.py` (por ejemplo `ejecutarHidraulica.py`), con los parámetros editables al inicio.
 - Página por tecnología: `interfaz/pages/<n>_<Tecnologia>.py` (por ejemplo `1_Hidraulica.py`); el número fija el orden en la barra lateral.
-- Las claves de `st.session_state` y de los widgets de cada página llevan el prefijo de la tecnología (`hidraulica_`, `mareomotriz_`).
+- Las claves de `st.session_state` y de los widgets de cada página llevan el prefijo de la tecnología (`hidraulica_`, `mareomotriz_`, `solarTermica_`, `fotovoltaica_`, `eolica_`, `corrientes_`).
 - `outputs/<tecnologia>/` se crea al guardar resultados; en el repositorio solo se versiona `outputs/.gitkeep`.
 
 Principios:

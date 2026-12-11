@@ -13,7 +13,9 @@ El proyecto empezó como un aplicativo para el caudal de diseño de una pequeña
 | Solar (recurso común) | `energias/solar/recursoSolar.py` | Lectura del TMY de NSRDB, posición del sol, irradiancia en un plano inclinado e inclinación óptima |
 | Solar térmica | `energias/solar/termica/` | Demanda de ACS y dimensionamiento de colectores por F-Chart (Klein o la correlación del informe del curso) |
 | Solar fotovoltaica | `energias/solar/fotovoltaica/` | Energía útil, rendimiento específico y factor de planta por horas solares pico |
-| Común | `energias/comun/` | Indicadores económicos (valor presente, factor de recuperación de capital, LCOE), unidades de potencia y energía (W/kW/MW/GW, J↔Wh) y utilidades de gráficas (guardado en png y svg, bytes, formatos de eje) |
+| Eólica (en tierra) | `energias/eolica/` | Recurso a la altura del buje (densidad, extrapolación, Weibull, rosa, perfil horario), energía de una turbina y parque con estela de Jensen |
+| Corrientes marinas | `energias/mar/corrientes.py` | Recurso de un punto con el reanálisis de Copernicus Marine (NetCDF), climatología, rosa y energía de una turbina de corriente |
+| Común | `energias/comun/` | Indicadores económicos (valor presente, factor de recuperación de capital, LCOE), unidades de potencia y energía (W/kW/MW/GW, J↔Wh), utilidades de gráficas (guardado en png y svg, bytes, formatos de eje) y el recurso cinético compartido por el viento y las corrientes (`recursoCinetico.py`, `graficadorRecursoCinetico.py`) |
 
 La hoja de ruta de las demás tecnologías está en `docs/contextoProyecto.md`.
 
@@ -22,15 +24,22 @@ La hoja de ruta de las demás tecnologías está en `docs/contextoProyecto.md`.
 ```
 <repositorio>/
 ├── pyproject.toml          Paquete instalable (pip install -e .) y configuración de pytest
-├── requirements.txt        polars, matplotlib, numpy, streamlit, pytest
+├── requirements.txt        polars, matplotlib, numpy, streamlit, pytest, xarray, netCDF4
 ├── energias/               Paquete de cálculo (no importa Streamlit)
 │   ├── comun/
 │   │   ├── economia.py     IndicadoresEconomicos: valor presente, CRF y LCOE
 │   │   ├── unidades.py     Unidades: factores de potencia y energía, J↔Wh
-│   │   └── graficos.py     Graficos: guardado de figuras, bytes y formatos de eje
+│   │   ├── graficos.py     Graficos: guardado de figuras, bytes y formatos de eje
+│   │   ├── recursoCinetico.py            Estadísticos, Weibull, discretización, turbina y energía (viento y agua)
+│   │   └── graficadorRecursoCinetico.py  Figuras del viento y de las corrientes (sección 9 de la metodología)
+│   ├── eolica/
+│   │   ├── lectorViento.py           LectorNasaPower y LectorEstacion
+│   │   ├── estela.py                 ModeloJensen, DisposicionParque y ParqueEolico
+│   │   └── analisisEolico.py         AnalisisEolico: clase principal de la eólica
 │   ├── mar/
 │   │   ├── mareomotriz.py            CentralMareomotriz: energía anual, LCOE, escenarios y sensibilidad
-│   │   └── graficadorMareomotriz.py  GraficadorMareomotriz (figuras de la mareomotriz)
+│   │   ├── graficadorMareomotriz.py  GraficadorMareomotriz (figuras de la mareomotriz)
+│   │   └── corrientes.py             LectorCopernicus y AnalisisCorrientes
 │   ├── solar/
 │   │   ├── recursoSolar.py           LectorTmy, PosicionSolar y RecursoSolar (irradiancia inclinada)
 │   │   ├── graficadorSolar.py        GraficadorSolar (figuras del módulo solar)
@@ -50,15 +59,21 @@ La hoja de ruta de las demás tecnologías está en `docs/contextoProyecto.md`.
 │       ├── 1_Hidraulica.py   Hidráulica: caudal de equipamiento, canal, tubería y turbina
 │       ├── 2_Mareomotriz.py  Mareomotriz: energía anual y LCOE
 │       ├── 3_SolarTermica.py Solar térmica: recurso solar y ACS por F-Chart
-│       └── 4_Fotovoltaica.py Solar fotovoltaica: horas solares pico
+│       ├── 4_Fotovoltaica.py Solar fotovoltaica: horas solares pico
+│       ├── 5_Eolica.py       Eólica en tierra: recurso, turbina y parque
+│       └── 6_CorrientesMarinas.py  Corrientes marinas: recurso y turbina de corriente
 ├── scripts/
 │   ├── ejecutarHidraulica.py    Ejecución por consola de la hidráulica
 │   ├── ejecutarTurbinas.py      Ejecución por consola del diseño de turbinas
 │   ├── ejecutarMareomotriz.py   Ejecución por consola de la mareomotriz
 │   ├── ejecutarSolarTermica.py  Ejecución por consola de la solar térmica
-│   └── ejecutarFotovoltaica.py  Ejecución por consola de la fotovoltaica
+│   ├── ejecutarFotovoltaica.py  Ejecución por consola de la fotovoltaica
+│   ├── ejecutarEolica.py        Ejecución por consola de la eólica
+│   └── ejecutarCorrientes.py    Ejecución por consola de las corrientes marinas
 ├── data/hidraulica/        descargaDhime.csv (IDEAM), SAACP.csv (CONAGUA)
 ├── data/solar/             tmyCiudadMexico.csv (TMY de NSRDB)
+├── data/eolica/            providenciaNasaPower2025.csv (NASA POWER horario, 50 m)
+├── data/mar/               cozumelGlorys12v1Diario1993a2025.nc (Copernicus Marine, GLORYS12V1)
 ├── outputs/<tecnologia>/   Resultados (se crea al ejecutar; no se versiona)
 ├── tests/                  Pruebas pytest (regresión, módulos comunes e interfaz)
 └── docs/                   Contexto del proyecto y especificaciones con sus Excel
@@ -75,7 +90,7 @@ python -m pip install -r requirements.txt
 python -m pip install -e .
 ```
 
-`pip install -e .` instala el paquete `energias` en modo editable: los cambios en el código se usan sin reinstalar, y los scripts, la interfaz y las pruebas lo importan con `from energias.<tecnologia>.<modulo> import <Clase>`.
+`pip install -e .` instala el paquete `energias` en modo editable: los cambios en el código se usan sin reinstalar, y los scripts, la interfaz y las pruebas lo importan con `from energias.<tecnologia>.<modulo> import <Clase>`. Las corrientes marinas leen NetCDF con xarray y netCDF4, incluidos en `requirements.txt` (o con `python -m pip install -e .[mar]`).
 
 ## Ejecución
 
@@ -87,9 +102,11 @@ python scripts\ejecutarTurbinas.py
 python scripts\ejecutarMareomotriz.py
 python scripts\ejecutarSolarTermica.py
 python scripts\ejecutarFotovoltaica.py
+python scripts\ejecutarEolica.py
+python scripts\ejecutarCorrientes.py
 ```
 
-Los parámetros se editan al inicio de cada script. **Hidráulica:** Con los valores por defecto (CONAGUA, H = 150 m, Francis, η total = 0,88) imprime `Energía anual máxima: 1,516,526,226.3 kWh/año con Qe = 238.79 m³/s` y guarda los resultados en `outputs/hidraulica/`. **Turbinas:** reproduce los casos del libro de turbinas (Pelton, Pelton_V2, Francis y Kaplan de Aschach) y guarda las gráficas en `outputs/hidraulica/turbinas/`. **Mareomotriz:** con los valores por defecto (los del Excel de origen) imprime las salidas de la especificación, entre ellas `K21 Energía eléctrica anual kWh/año 22,911,539.81` y `K30 LCOE del caso base EUR/kWh 0.0739476`, y guarda la tabla de escenarios, el barrido de sensibilidad y sus gráficas en `outputs/mareomotriz/`. **Solar térmica:** con el TMY de Ciudad de México y la inclinación óptima (19°) dimensiona el ACS del hotel con Klein (22,91 m², 12 colectores, F = 0,699). **Fotovoltaica:** con los valores por defecto reproduce el Excel (7.280,46 kWh/año y factor de planta de 16,62 %). Ambos guardan sus resultados en `outputs/solar/`.
+Los parámetros se editan al inicio de cada script. **Hidráulica:** Con los valores por defecto (CONAGUA, H = 150 m, Francis, η total = 0,88) imprime `Energía anual máxima: 1,516,526,226.3 kWh/año con Qe = 238.79 m³/s` y guarda los resultados en `outputs/hidraulica/`. **Turbinas:** reproduce los casos del libro de turbinas (Pelton, Pelton_V2, Francis y Kaplan de Aschach) y guarda las gráficas en `outputs/hidraulica/turbinas/`. **Mareomotriz:** con los valores por defecto (los del Excel de origen) imprime las salidas de la especificación, entre ellas `K21 Energía eléctrica anual kWh/año 22,911,539.81` y `K30 LCOE del caso base EUR/kWh 0.0739476`, y guarda la tabla de escenarios, el barrido de sensibilidad y sus gráficas en `outputs/mareomotriz/`. **Solar térmica:** con el TMY de Ciudad de México y la inclinación óptima (19°) dimensiona el ACS del hotel con Klein (22,91 m², 12 colectores, F = 0,699). **Fotovoltaica:** con los valores por defecto reproduce el Excel (7.280,46 kWh/año y factor de planta de 16,62 %). Ambos guardan sus resultados en `outputs/solar/`. **Eólica:** Providencia (NASA POWER a 50 m) con la GW 82/1500 a 100 m (Cp = 0,45): v̄ = 8,85 m/s en el buje, k = 3,95, 8.331,6 MWh/año por turbina y un parque de 2 × 2 en filas paralelas y en tresbolillo; resultados en `outputs/eolica/`. **Corrientes:** piloto de Cozumel (D = 3 m, Cp = 0,35): k = 5,69, 9,526 MWh/año, factor de planta 25,4 % y dirección media hacia 41,9°; resultados en `outputs/mar/`.
 
 ### Interfaz web (Streamlit)
 
@@ -107,6 +124,10 @@ La página **Mareomotriz** recalcula al cambiar cualquier entrada de la barra la
 
 La página **Solar térmica** usa un TMY de `data/solar` o uno subido, la inclinación óptima o una manual, la demanda de ACS, el colector y la correlación del F-Chart. Muestra las métricas y cuatro pestañas: recurso solar (barrido de inclinación, radiación mensual, perfiles horarios y radiación diaria), F-Chart (energía mensual, fracción frente al área, casos y demanda), fórmulas y supuestos.
 
+La página **Eólica** usa una serie de `data/eolica` o subida (NASA POWER o estación en CSV), el sitio (altura del buje, rugosidad de la tabla de terrenos, filtro IQR y presión y temperatura fijas si la serie no las trae), la turbina y el parque. Muestra las métricas y cinco pestañas: recurso (serie, estadísticos, distribución, rosa y perfil horario), energía (por intervalo, validación cruzada y discretización), parque (filas paralelas y tresbolillo con la estela de Jensen), fórmulas y supuestos.
+
+La página **Corrientes marinas** usa uno o más NetCDF de Copernicus Marine de `data/mar` o subidos, el punto, la profundidad del eje y la turbina (por defecto, la del piloto de Cozumel). Muestra las métricas y cuatro pestañas: recurso (serie, climatología mensual, estadísticos, distribución y rosa), energía, fórmulas y supuestos con las limitaciones del reanálisis.
+
 La página **Fotovoltaica** toma la radiación de NASA POWER (caso del Excel), del TMY en el plano inclinado o de 12 valores ingresados, y calcula la energía útil con la potencia, las pérdidas y la eficiencia del inversor.
 
 ### Pruebas
@@ -115,11 +136,24 @@ La página **Fotovoltaica** toma la radiación de NASA POWER (caso del Excel), d
 python -m pytest
 ```
 
-Las pruebas reproducen los resultados de referencia de la hidráulica (`docs/contextoAplicativo.md`, sección 7) los valores del Excel de la mareomotriz y de la fotovoltaica, y los del F-Chart y el recurso solar de sus especificaciones (tolerancia relativa 1e-9), prueban los módulos comunes y cargan cada página de la interfaz con `streamlit.testing.v1.AppTest`.
+Las pruebas reproducen los resultados de referencia de la hidráulica (`docs/contextoAplicativo.md`, sección 7) los valores del Excel de la mareomotriz y de la fotovoltaica, los del F-Chart y el recurso solar de sus especificaciones (tolerancia relativa 1e-9) y los de Escuintla, Cozumel y Providencia de la especificación del viento y las corrientes (1e-3; 0,5 % en el parque), prueban los módulos comunes y cargan cada página de la interfaz con `streamlit.testing.v1.AppTest`.
 
 ## Salidas
 
 Cada tecnología guarda sus resultados en `outputs/<tecnologia>/`, que se crea al guardar. Los archivos tienen siempre el mismo nombre, así que una nueva ejecución sobrescribe los anteriores. El contenido de `outputs/` no se versiona.
+
+## Eólica y corrientes marinas
+
+Implementan `docs/especificaciones/vientoCorrientes/` (la metodología y su adaptación, con las correcciones A a J). El viento y el agua de mar comparten el cálculo de `energias/comun/recursoCinetico.py`; cambian la lectura de los datos, la densidad del fluido y las gráficas propias de cada uno.
+
+- **Preprocesamiento:** filtro IQR (opcional en el agua), densidad del aire ρ = 1000·P/[287,05·(T + 273,15)] por hora o constante si la serie no trae P y T, y extrapolación al buje con el perfil logarítmico ln(z_h/z₀)/ln(z_med/z₀).
+- **Estadísticos:** media, σ, intensidad de turbulencia, percentiles, densidades de potencia teórica y real, factor de energía Fe y velocidad cúbica media v̄·Fe^(1/3).
+- **Weibull:** k por máxima verosimilitud (Newton con resguardo de bisección, sin scipy) y c = v̄/Γ(1 + 1/k); Rayleigh como referencia y estadístico KS.
+- **Energía:** discretización con Δv = 5 % de la media hasta el percentil 99,999, curva P(v) = min(½ρACp v³, P_nom) con arranque y corte, E = D·8760·Σ P(v_i)·p_i, factor de planta y validación con la serie (aviso si difieren más de 2 %).
+- **Parque:** estela de Jensen con k_w = 0,5/ln(z_h/z₀), fracción del rotor dentro de la estela y suma cuadrática de déficits, en filas paralelas o tresbolillo (5D × 3D por defecto).
+- **Corrientes:** velocidad y dirección hacia la que fluye a partir de uo y vo; dirección del vector medio; rosa de 16 sectores; climatología mensual (media y percentiles 10 y 90).
+
+Valores de referencia: Escuintla (18 horas de prueba de la universidad): v̄ = 7,95 m/s, k = 4,91, E = 8.274,4 MWh/año con Betz; Cozumel: E = 9,526 MWh/año; Providencia: k = 3,95 y c = 8,79 m/s a 50 m.
 
 ## Módulo solar
 

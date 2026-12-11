@@ -11,6 +11,32 @@ Las versiones 1.0.0 a 3.0.0 se desarrollaron fuera de Git (octubre y noviembre d
 
 ## [Sin publicar]
 
+## [4.4.0]: eólica en tierra y corrientes marinas
+
+Añade la caracterización del recurso cinético (viento y agua de mar), la energía de una turbina y el parque eólico con estela, según la metodología de `docs/especificaciones/vientoCorrientes/`. Hidráulica, mareomotriz y solar sin cambios.
+
+### Añadido
+- **Especificación** en `docs/especificaciones/vientoCorrientes/`: metodología, adaptación a la plataforma con diez correcciones (A a J) y valores de referencia verificados (Escuintla, Cozumel y Providencia).
+- **Datos:** serie horaria de NASA POWER de Providencia (2025, 50 m) en `data/eolica/` y reanálisis GLORYS12V1 diario de Cozumel (1993–2025) en `data/mar/`.
+- **Núcleo común** (`energias/comun/recursoCinetico.py`): filtro IQR, estadísticos y densidades de potencia, Weibull por máxima verosimilitud sin scipy, Rayleigh, discretización hasta el percentil 99,999, turbina genérica con Cp ≤ 16/27, energía anual, factor de planta, validación con la serie y rosa de direcciones.
+- **Eólica** (`energias/eolica/`): lectores de NASA POWER y de estación (CSV, con promedios horarios y media vectorial de la dirección), densidad del aire horaria o fija, extrapolación logarítmica al buje, perfil horario, estela de Jensen y parques en filas paralelas y tresbolillo (`AnalisisEolico`).
+- **Corrientes marinas** (`energias/mar/corrientes.py`): lector de NetCDF de Copernicus Marine (producto por `subset:datasetId`, varios archivos, nivel y celda con agua más cercanos, validación del punto) y `AnalisisCorrientes` con climatología mensual y dirección del vector medio.
+- **Gráficas** (`energias/comun/graficadorRecursoCinetico.py`) según la sección 9 de la metodología: serie, perfil horario, climatología, rosa, histograma con Weibull y Rayleigh, energía por intervalo y disposición del parque; coma decimal y 300 dpi.
+- **Consola:** `scripts/ejecutarEolica.py` (Providencia con la GW 82/1500 a 100 m) y `scripts/ejecutarCorrientes.py` (Cozumel).
+- **Interfaz:** páginas `5_Eolica.py` y `6_CorrientesMarinas.py`, con prefijos `eolica_` y `corrientes_`.
+- **Dependencias:** xarray y netCDF4 (también como extra `mar` en `pyproject.toml`).
+- **Pruebas:** `test_recursoCinetico.py`, `test_eolica.py`, `test_corrientes.py`, `test_graficadorRecursoCinetico.py` y pruebas de humo de las dos páginas.
+
+### Cambiado
+- `Graficos.guardarFigura` y `Graficos.figuraABytes` aceptan una resolución opcional (por defecto, 200 dpi como antes).
+
+### Diferencias con la metodología
+- Se discretiza siempre hasta el percentil 99,999 (corrección A); en Escuintla la energía cambia un 0,003 %.
+- El punto se acepta dentro del rango del archivo ampliado en 1,5 celdas (corrección B), como exige el propio caso de Cozumel.
+- La energía por intervalo se grafica con los intervalos de la discretización (Δv = 5 % de la media); agruparlos en clases fijas de 0,5 m/s creaba picos falsos.
+- La estación se lee en CSV; un Excel debe guardarse antes como CSV.
+- Pendientes: turbina por defecto de corrientes fuera de Cozumel, curva de potencia de fabricante y estela por sectores de la rosa (`especificacionPlataforma.md`, §5).
+
 ## [4.3.0]: diseño de turbinas hidráulicas
 
 Añade al módulo hidráulico la altura neta de la tubería y la selección y el diseño de la turbina, a partir del libro del curso `Diseño_de_una_turbina.xlsx`. Los resultados de los módulos 1 a 3 no cambian.

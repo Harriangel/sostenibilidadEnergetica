@@ -13,24 +13,24 @@ class Graficos:
     resolucion = 200  # dpi
 
     @classmethod
-    def guardarFigura(cls, fig: Figure, carpeta: Path, nombreArchivo: str) -> list:
-        """Guarda la figura en la carpeta en cada formato de salida. Devuelve las rutas."""
+    def guardarFigura(cls, fig: Figure, carpeta: Path, nombreArchivo: str, resolucion: int = None) -> list:
+        """Guarda la figura en la carpeta en cada formato de salida (resolución en dpi; por defecto 200). Devuelve las rutas."""
         carpeta = Path(carpeta)
         carpeta.mkdir(parents=True, exist_ok=True)
         rutas = []
         for formato in cls.formatosSalida:
             ruta = carpeta / f"{nombreArchivo}.{formato}"
-            fig.savefig(ruta, dpi=cls.resolucion, bbox_inches="tight")
+            fig.savefig(ruta, dpi=resolucion or cls.resolucion, bbox_inches="tight")
             rutas.append(ruta)
         return rutas
 
     @classmethod
-    def figuraABytes(cls, fig: Figure, formato: str) -> bytes:
+    def figuraABytes(cls, fig: Figure, formato: str, resolucion: int = None) -> bytes:
         """Figura en memoria (png o svg), por ejemplo para botones de descarga."""
         if formato not in cls.formatosSalida:
             raise ValueError(f"Formato '{formato}' no válido. Opciones: {', '.join(cls.formatosSalida)}.")
         buffer = BytesIO()
-        fig.savefig(buffer, format=formato, dpi=cls.resolucion, bbox_inches="tight")
+        fig.savefig(buffer, format=formato, dpi=resolucion or cls.resolucion, bbox_inches="tight")
         return buffer.getvalue()
 
     @classmethod

@@ -221,6 +221,7 @@ class AnalisisCorrientes:
             rosa = RosaDirecciones(16, self.clasesRosa)
             dfRosa = rosa.calcular(serie["Direccion_grados"].to_numpy(), velocidad)
             resultados["rosa"] = dfRosa
+            resultados["clasesRosa"] = self.clasesRosa
             resultados["direccionPredominante"] = RosaDirecciones.predominante(dfRosa)
         return resultados
 

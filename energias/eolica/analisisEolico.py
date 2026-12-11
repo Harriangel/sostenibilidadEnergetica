@@ -123,7 +123,8 @@ class AnalisisEolico:
             advertencias.append(
                 f"La serie no trae presión ni temperatura: densidad constante con {self.presionFija_kPa:g} kPa y {self.temperaturaFija_C:g} °C."
             )
-        duracionDias = (serie["FechaHora"].max() - serie["FechaHora"].min()).total_seconds() / 86400
+        paso_s = serie["FechaHora"].diff().dt.total_seconds().median() or 3600  # cada registro cubre un paso
+        duracionDias = ((serie["FechaHora"].max() - serie["FechaHora"].min()).total_seconds() + paso_s) / 86400
         if duracionDias < 365:
             advertencias.append(f"El periodo es de {duracionDias:.1f} días: un análisis real requiere al menos un año de datos.")
 
@@ -147,6 +148,7 @@ class AnalisisEolico:
             rosa = RosaDirecciones(12, self.clasesRosa)
             dfRosa = rosa.calcular(serie["Direccion_grados"].to_numpy(), velocidad)
             resultados["rosa"] = dfRosa
+            resultados["clasesRosa"] = self.clasesRosa
             resultados["direccionPredominante"] = RosaDirecciones.predominante(dfRosa)
             resultados["direccionMediaVectorial"] = mediaVectorialAngulos(serie["Direccion_grados"].to_numpy())
         if disposiciones:

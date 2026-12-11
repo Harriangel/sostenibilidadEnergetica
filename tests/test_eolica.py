@@ -177,6 +177,7 @@ def test_providencia():
     assert r["rosa"]["Total_pct"].sum() == pytest.approx(100, abs=0.1)
     assert r["perfilHorario"].height == 24
     assert any("presión ni temperatura" in a for a in r["advertencias"])
+    assert not any("un año" in a for a in r["advertencias"])  # 8.760 horas cubren el año completo
 
 
 def test_validacionesAnalisis():

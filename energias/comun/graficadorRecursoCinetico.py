@@ -174,10 +174,13 @@ class GraficadorRecursoCinetico:
         return 0.5 if fluido == "viento" else 0.05
 
     @staticmethod
-    def energiaPorIntervalo(discretizacion: dict, potencias, disponibilidad: float, ancho: float) -> pl.DataFrame:
-        """Energía anual (MWh/año) de los puntos de la discretización agrupados en intervalos de ancho dado."""
+    def energiaPorIntervalo(discretizacion: dict, potencias, disponibilidad: float, ancho: float = None) -> pl.DataFrame:
+        """Energía anual (MWh/año) por intervalo: los de la discretización (ancho None) o agrupados en intervalos de ancho dado."""
         v = discretizacion["velocidades"]
         energia = disponibilidad * 8760 * np.asarray(potencias) * discretizacion["probabilidades"] / 1e6
+        if ancho is None:
+            mitad = discretizacion["ancho"] / 2
+            return pl.DataFrame({"Desde_ms": v - mitad, "Hasta_ms": v + mitad, "Energia_MWh": energia})
         indice = np.floor(v / ancho + 1e-9).astype(int)
         df = pl.DataFrame({"Indice": indice, "Energia_MWh": energia}).group_by("Indice").agg(pl.col("Energia_MWh").sum()).sort("Indice")
         return df.with_columns((pl.col("Indice") * ancho).alias("Desde_ms"), ((pl.col("Indice") + 1) * ancho).alias("Hasta_ms"))
@@ -206,9 +209,11 @@ class GraficadorRecursoCinetico:
         self.estilo(ax)
         if conPanel:
             axEnergia = np.atleast_1d(ejes)[1]
-            df = self.energiaPorIntervalo(discretizacion, potencias, disponibilidad, ancho)
+            df = self.energiaPorIntervalo(discretizacion, potencias, disponibilidad)
             total = df["Energia_MWh"].sum()
-            axEnergia.bar(df["Desde_ms"].to_numpy() + ancho / 2, 100 * df["Energia_MWh"].to_numpy() / total, width=ancho * 0.9, color=AZUL)
+            anchoBarra = discretizacion["ancho"] * 0.9
+            axEnergia.bar(df["Desde_ms"].to_numpy() + discretizacion["ancho"] / 2, 100 * df["Energia_MWh"].to_numpy() / total,
+                          width=anchoBarra, color=AZUL)
             axEnergia.set_ylabel("Aporte a la energía (%)")
             axEnergia.set_xlabel("Velocidad (m/s)")
             self.estilo(axEnergia)
@@ -222,18 +227,19 @@ class GraficadorRecursoCinetico:
     def crearFiguraEnergiaIntervalos(self, discretizacion: dict, potenciaLibre, disponibilidad: float, fluido: str,
                                      velocidadArranque: float, velocidadCorte: float = None, potenciasEstela: dict = None,
                                      ancho: float = None) -> Figure:
-        """Energía anual por intervalo (MWh/año); con estela, una serie por cada déficit distinto de cero."""
+        """Energía anual por intervalo (MWh/año); con estela, una serie por cada déficit distinto de cero.
+        ancho None usa los intervalos de la discretización (Δv); un ancho dado agrupa los puntos en clases de ese ancho."""
         self.validarFluido(fluido)
-        ancho = ancho or self.anchoPorDefecto(fluido)
         series = [("Turbina libre" if potenciasEstela else "Energía", potenciaLibre, AZUL)]
         colores = [NARANJA, "#b8541f", "#ffa36e"]
         for i, (deficit, potencias) in enumerate(sorted((potenciasEstela or {}).items())):
             series.append((f"Con estela (δ = {conComa(deficit)})", potencias, colores[i % len(colores)]))
         fig, ax = self.nuevaFigura()
-        anchoBarra = ancho * 0.9 / len(series)
+        anchoIntervalo = ancho or discretizacion["ancho"]
+        anchoBarra = anchoIntervalo * 0.9 / len(series)
         for i, (etiqueta, potencias, color) in enumerate(series):
             df = self.energiaPorIntervalo(discretizacion, potencias, disponibilidad, ancho)
-            centros = df["Desde_ms"].to_numpy() + ancho * 0.05 + anchoBarra * (i + 0.5)
+            centros = df["Desde_ms"].to_numpy() + anchoIntervalo * 0.05 + anchoBarra * (i + 0.5)
             ax.bar(centros, df["Energia_MWh"].to_numpy(), width=anchoBarra, color=color, label=etiqueta)
         ax.axvline(velocidadArranque, color=GRIS, linestyle=":", linewidth=1, label="Arranque")
         if velocidadCorte is not None and velocidadCorte < discretizacion["velocidadMaxima"]:
@@ -280,6 +286,46 @@ class GraficadorRecursoCinetico:
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2)
         self.estilo(ax)
         return fig
+
+    # ------------------------------------------------------------------
+    # Juego completo de figuras de un análisis
+    # ------------------------------------------------------------------
+    def figurasResultados(self, resultados: dict, turbina, fluido: str) -> dict:
+        """{nombre: Figure} con las figuras de la sección 9 para los resultados de AnalisisEolico o AnalisisCorrientes."""
+        self.validarFluido(fluido)
+        serie = resultados["serie"]
+        columnaFecha, columnaVelocidad = ("FechaHora", "VelocidadBuje_ms") if fluido == "viento" else ("Fecha", "Velocidad_ms")
+        velocidad = serie[columnaVelocidad].to_numpy()
+        densidad = resultados["estadisticos"]["densidad"]
+        discretizacion = resultados["discretizacion"]
+        potencias = turbina.potencia(discretizacion["velocidades"], densidad)
+        figuras = {"serie": self.crearFiguraSerie(serie[columnaFecha], velocidad, fluido)}
+        if "perfilHorario" in resultados:
+            figuras["perfilHorarioVelocidad"], figuras["perfilHorarioPotencia"] = self.crearFigurasPerfilHorario(resultados["perfilHorario"])
+        if "climatologia" in resultados:
+            figuras["climatologia"] = self.crearFiguraClimatologia(resultados["climatologia"], resultados["estadisticos"]["velocidadMedia"])
+        if "rosa" in resultados:
+            rosa = RosaDirecciones(resultados["rosa"].height, resultados["clasesRosa"])
+            figuras["rosa"] = self.crearFiguraRosa(resultados["rosa"], rosa, fluido)
+        figuras["histograma"] = self.crearFiguraHistograma(
+            velocidad, resultados["distribucion"], turbina.velocidadArranque, fluido,
+            discretizacion=discretizacion, potencias=potencias, disponibilidad=turbina.disponibilidad,
+        )
+        potenciasEstela = {}
+        for parque in resultados.get("parques", {}).values():
+            for deficit in np.unique(np.round(parque["deficits"], 6)):
+                if deficit > 0:
+                    potenciasEstela[float(deficit)] = turbina.potencia(discretizacion["velocidades"] * (1 - deficit), densidad)
+        figuras["energiaIntervalos"] = self.crearFiguraEnergiaIntervalos(
+            discretizacion, potencias, turbina.disponibilidad, fluido, turbina.velocidadArranque, turbina.velocidadCorte,
+            potenciasEstela or None,
+        )
+        for nombre, parque in resultados.get("parques", {}).items():
+            figuras[f"disposicion_{nombre}"] = self.crearFiguraDisposicion(
+                parque["coordenadas"], turbina.diametro, resultados["constanteDecaimiento"], parque["deficits"],
+                resultados.get("direccionPredominante", {}).get("direccion", 0), f"Disposición en {nombre}",
+            )
+        return figuras
 
     # ------------------------------------------------------------------
     def guardarFigura(self, fig: Figure, nombreArchivo: str) -> list:

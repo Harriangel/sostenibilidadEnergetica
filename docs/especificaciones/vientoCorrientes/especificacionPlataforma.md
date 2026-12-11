@@ -42,7 +42,7 @@ Notas sin cambio de cálculo: la extrapolación logarítmica corrige la velocida
 ### 3.1 Viento
 
 - **NASA POWER, horario** (`data/eolica/providenciaNasaPower2025.csv`): encabezado entre `-BEGIN HEADER-` y `-END HEADER-` (de donde se leen latitud, longitud y periodo), luego `YEAR,MO,DY,HR` y las columnas `WS<h>M` y `WD<h>M` (la altura de medición sale del nombre, p. ej. 50 m), y opcionalmente `T2M` (°C) y `PS` (kPa). Valor faltante: −999.
-- **Estación** (CSV o Excel): columnas de fecha-hora, velocidad (m/s), dirección (°) y, si hay, presión (kPa) y temperatura (°C); resolución horaria o menor (10 min → promedios horarios con media vectorial de la dirección).
+- **Estación** (CSV; un Excel se guarda antes como CSV, para no añadir otra dependencia): columnas de fecha-hora, velocidad (m/s), dirección (°) y, si hay, presión (kPa) y temperatura (°C); resolución horaria o menor (10 min → promedios horarios con media vectorial de la dirección).
 
 ### 3.2 Corrientes
 

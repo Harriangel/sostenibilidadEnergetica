@@ -146,3 +146,42 @@ def test_paginaHidraulicaTurbinaDesdeElModulo1():
     etiquetas = [m.label for m in app.metric]
     assert "Altura neta Hn (m)" in etiquetas
     assert "Velocidad específica ns" in etiquetas
+
+
+def test_paginaEolicaCalculaConValoresPorDefecto():
+    """Providencia (NASA POWER a 50 m) con la GW 82/1500 a 100 m: factor de extrapolación 1,11154."""
+    app = AppTest.from_file(str(carpetaInterfaz / "pages" / "5_Eolica.py"), default_timeout=tiempoMaximo).run()
+    assert not app.exception
+    assert not app.error
+    resultados = app.session_state["eolica_resultados"]["resultados"]
+    assert resultados["factorExtrapolacion"] == pytest.approx(1.11154, rel=1e-4)
+    assert resultados["filtro"]["eliminados"] == 70
+    assert set(resultados["parques"]) == {"paralelas", "tresbolillo"}
+    assert "Factor de planta" in [metrica.label for metrica in app.metric]
+
+
+def test_paginaEolicaConBetzAdvierte():
+    app = AppTest.from_file(str(carpetaInterfaz / "pages" / "5_Eolica.py"), default_timeout=tiempoMaximo).run()
+    app.checkbox(key="eolica_betz").check().run()
+    assert not app.exception
+    assert any("Betz" in aviso.value for aviso in app.warning)
+
+
+def test_paginaCorrientesCozumel():
+    """Valores por defecto: piloto de Cozumel (E = 9,526 MWh/año)."""
+    pytest.importorskip("xarray")
+    app = AppTest.from_file(str(carpetaInterfaz / "pages" / "6_CorrientesMarinas.py"), default_timeout=tiempoMaximo).run()
+    assert not app.exception
+    assert not app.error
+    resultados = app.session_state["corrientes_resultados"]["resultados"]
+    assert resultados["energia"]["energia_Wh"] / 1e6 == pytest.approx(9.5263, rel=5e-3)
+    assert resultados["direccionMediaHacia"] == pytest.approx(41.9, abs=0.05)
+
+
+def test_paginaCorrientesLongitudEquivocada():
+    """Con la longitud positiva el punto queda fuera del archivo: error claro, sin excepción."""
+    pytest.importorskip("xarray")
+    app = AppTest.from_file(str(carpetaInterfaz / "pages" / "6_CorrientesMarinas.py"), default_timeout=tiempoMaximo).run()
+    app.number_input(key="corrientes_longitud").set_value(86.929).run()
+    assert not app.exception
+    assert app.error and "fuera del archivo" in app.error[0].value
